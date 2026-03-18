@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="https://schema.org/WebApplication">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<!-- ── PRIMARY SEO ── -->
+<title>MedAssist — AI Healthcare Chatbot | 24/7 Patient Scheduling & Intake</title>
+<meta name="description" content="MedAssist is a HIPAA-compliant AI healthcare chatbot for 24/7 patient scheduling, insurance verification, digital consent forms, OCR card upload, and seamless EHR integration. Built for Primary Care and Telehealth clinics.">
+<meta name="keywords" content="healthcare chatbot, patient scheduling, HIPAA chatbot, medical AI assistant, telehealth scheduling, EHR integration, prior authorization, insurance eligibility, digital consent forms, patient intake automation">
+<meta name="robots" content="index, follow">
+<meta name="author" content="MedAssist Inc.">
+<meta name="theme-color" content="#0f1f2e">
+<link rel="canonical" href="https://medassist.health/">
+
+<!-- ── OPEN GRAPH ── -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MedAssist">
+<meta property="og:title" content="MedAssist — AI Healthcare Chatbot | 24/7 Patient Scheduling & Intake">
+<meta property="og:description" content="HIPAA-compliant AI chatbot for 24/7 patient scheduling, real-time insurance eligibility, digital consent e-signatures, OCR document capture, and bidirectional EHR integration.">
+<meta property="og:url" content="https://medassist.health/">
+<meta property="og:image" content="https://medassist.health/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+
+<!-- ── TWITTER CARD ── -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@MedAssistAI">
+<meta name="twitter:title" content="MedAssist — AI Healthcare Chatbot">
+<meta name="twitter:description" content="24/7 HIPAA-compliant AI chatbot for patient scheduling, insurance verification, digital consent, and EHR integration.">
+<meta name="twitter:image" content="https://medassist.health/og-image.png">
+
+<!-- ── STRUCTURED DATA (JSON-LD) ── -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MedAssist",
+      "description": "HIPAA-compliant AI healthcare chatbot for 24/7 patient scheduling, insurance eligibility, digital consent, and EHR integration.",
+      "url": "https://medassist.health/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "24/7 AI Scheduling",
+        "Bidirectional EHR Integration",
+        "Real-Time Insurance Eligibility",
+        "Digital Consent E-Signatures",
+        "OCR Document Capture",
+        "PCI-DSS Payment Processing",
+        "Human Handoff Escalation",
+        "HIPAA Compliance"
+      ]
+    },
+    {
+      "@type": "MedicalOrganization",
+      "name": "Sunrise Family Medical",
+      "description": "Primary Care and Telehealth practice powered by MedAssist AI scheduling.",
+      "medicalSpecialty": ["PrimaryCare", "FamilyMedicine", "InternalMedicine", "Pediatrics"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Patient Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalTherapy", "name": "Primary Care Visit" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalTherapy", "name": "Telehealth Consultation" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalTherapy", "name": "New Patient Intake" } }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is MedAssist HIPAA compliant?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. MedAssist uses AES-256 encryption at rest, TLS 1.3 in transit, audit logging, and operates under a signed Business Associate Agreement (BAA)." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which insurance payers does MedAssist support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "MedAssist supports real-time eligibility checks for UnitedHealthcare, Aetna, Blue Cross Blue Shield, Cigna, Medicare, and Medicaid." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does MedAssist integrate with Epic or Cerner?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. MedAssist integrates bidirectionally with Epic via FHIR R4, and supports Cerner and AthenaHealth." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- ── PERFORMANCE: Preconnect & Font Preload ── -->
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Lora:wght@400;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1f2e;--navy2:#162636;--teal:#00c9a7;--teal2:#00a98a;--teal3:#e0faf4;
+  --amber:#f59e0b;--red:#ef4444;--green:#10b981;
+  --white:#fff;--off:#f8f9fb;--border:#e4e8ef;
+  --tx:#0f1f2e;--txm:#64748b;--txl:#94a3b8;
+  --r:16px;--r2:12px;--r3:8px;
+  --nav-w:210px;--side-w:256px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;font-size:16px}
+body{height:100%;font-family:'Sora',sans-serif;background:var(--off);color:var(--tx);display:flex;flex-direction:column;min-width:320px;overflow:hidden}
+
+/* ── HEADER ── */
+.hdr{background:var(--navy);height:56px;display:flex;align-items:center;padding:0 20px;gap:12px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.06);position:relative;z-index:100}
+
+/* ── ADMIN HEADER — separate bar, always visible ── */
+.hdr-admin{background:#1a1035;height:40px;display:flex;align-items:center;padding:0 20px;gap:10px;flex-shrink:0;border-bottom:2px solid rgba(139,92,246,.25);position:relative;z-index:99}
+.admin-label{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:rgba(139,92,246,.7);white-space:nowrap;flex-shrink:0}
+.admin-label svg{width:11px;height:11px;color:rgba(139,92,246,.7)}
+.admin-divider{width:1px;height:18px;background:rgba(139,92,246,.25);flex-shrink:0}
+.hdr-admin-tabs{display:flex;gap:2px;flex-shrink:0}
+.atab{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:500;color:rgba(255,255,255,.45);cursor:pointer;border:none;background:transparent;transition:all .15s;white-space:nowrap}
+.atab:hover{color:rgba(255,255,255,.8);background:rgba(139,92,246,.12)}
+.atab.active{color:#c4b5fd;background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.3)}
+.admin-right-pill{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(139,92,246,.6);background:rgba(139,92,246,.1);padding:3px 9px;border-radius:20px;border:1px solid rgba(139,92,246,.2);white-space:nowrap;flex-shrink:0}
+.admin-right-pill svg{width:9px;height:9px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-dot{width:30px;height:30px;background:linear-gradient(135deg,var(--teal),#00e5c5);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-dot svg{width:17px;height:17px;color:var(--navy)}
+.logo-name{font-family:'Lora',serif;font-size:17px;color:#fff;letter-spacing:-.2px;white-space:nowrap}
+.logo-badge{font-size:9px;background:rgba(0,201,167,.2);color:var(--teal);padding:2px 7px;border-radius:20px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+.hdr-tabs{display:flex;gap:2px;margin-left:16px;flex-shrink:0}
+.htab{padding:5px 11px;border-radius:6px;font-size:12px;font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;border:none;background:transparent;transition:all .15s;white-space:nowrap}
+.htab:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.06)}
+.htab.active{color:var(--teal);background:rgba(0,201,167,.15)}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.enc-pill{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--teal);background:rgba(0,201,167,.12);padding:3px 8px;border-radius:20px;border:1px solid rgba(0,201,167,.25);white-space:nowrap}
+.enc-pill svg{width:9px;height:9px}
+.staff-btn{display:flex;align-items:center;gap:5px;padding:5px 11px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);border-radius:8px;color:#fca5a5;font-size:11.5px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap}
+.staff-btn:hover{background:rgba(239,68,68,.2)}
+.staff-btn svg{width:13px;height:13px}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;overflow:hidden}
+
+/* ── LEFT NAV ── */
+.nav{width:var(--nav-w);background:var(--navy2);display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06);flex-shrink:0;overflow-y:auto;overflow-x:hidden}
+.nav::-webkit-scrollbar{width:3px}
+.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1)}
+.nav-sec{padding:14px 12px 3px;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.22);font-weight:600}
+.nav-sec.admin-sec{color:rgba(139,92,246,.55);padding-top:10px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:1px 6px;border-radius:8px;cursor:pointer;color:rgba(255,255,255,.44);font-size:12px;transition:all .15s;position:relative;white-space:nowrap}
+.nav-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8)}
+.nav-item.active{background:rgba(0,201,167,.15);color:var(--teal)}
+.nav-item.admin-active,.nav-item.admin-nav.active{background:rgba(139,92,246,.18);color:#c4b5fd}
+.nav-item.admin-nav:hover{background:rgba(139,92,246,.09);color:#c4b5fd}
+.nav-item svg{width:14px;height:14px;flex-shrink:0}
+.nav-lbl{overflow:hidden;text-overflow:ellipsis}
+.nbadge{position:absolute;right:8px;font-size:9px;font-weight:700;padding:1px 5px;border-radius:20px;color:#fff;background:var(--red)}
+.nbadge.am{background:var(--amber)}
+.nav-foot{margin-top:auto;padding:12px 8px;border-top:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.pt-pill{display:flex;align-items:center;gap:7px;padding:7px 10px;background:rgba(255,255,255,.05);border-radius:9px;border:1px solid rgba(255,255,255,.06)}
+.pt-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),#0077b6);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:13px;color:#fff;flex-shrink:0}
+.pt-name{font-size:11.5px;font-weight:500;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-id{font-size:9.5px;color:rgba(255,255,255,.3)}
+.online-dot{width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:auto;flex-shrink:0;box-shadow:0 0 0 2px rgba(16,185,129,.3)}
+
+/* ── PANELS ── */
+.content{flex:1;display:flex;overflow:hidden}
+.panel{display:none;flex:1;overflow:hidden;min-width:0}
+.panel.active{display:flex}
+
+/* ── CHAT LAYOUT ── */
+.chat-layout{flex:1;display:flex;overflow:hidden;min-width:0}
+.chat-main{flex:1;display:flex;flex-direction:column;background:var(--off);overflow:hidden;min-width:0}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msgs::-webkit-scrollbar{width:4px}
+.msgs::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── MESSAGES ── */
+.day-sep{text-align:center;font-size:10px;color:var(--txl);font-weight:500;letter-spacing:.5px;text-transform:uppercase;position:relative;margin:2px 0}
+.day-sep::before,.day-sep::after{content:'';position:absolute;top:50%;width:calc(50% - 54px);height:1px;background:var(--border)}
+.day-sep::before{left:0}.day-sep::after{right:0}
+.mrow{display:flex;gap:8px;align-items:flex-end;animation:mfade .28s ease both}
+.mrow.bot{align-self:flex-start;max-width:86%}
+.mrow.user{align-self:flex-end;flex-direction:row-reverse;max-width:72%}
+.mav{width:27px;height:27px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.mav.bot{background:linear-gradient(135deg,var(--teal2),#0077b6);color:#fff}
+.mav.user{background:linear-gradient(135deg,#334155,#475569);color:#fff;font-family:'Lora',serif}
+.mbody{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mrow.user .mbody{align-items:flex-end}
+.bubble{padding:10px 14px;border-radius:var(--r);font-size:13px;line-height:1.65;word-break:break-word}
+.bot .bubble{background:#fff;border:1px solid var(--border);border-bottom-left-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.user .bubble{background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.mtime{font-size:10px;color:var(--txl);padding:0 2px}
+@keyframes mfade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* typing */
+.typdots{background:#fff;border:1px solid var(--border);padding:11px 15px;border-radius:var(--r);border-bottom-left-radius:4px;display:flex;gap:4px;align-items:center}
+.typdots span{width:5px;height:5px;background:var(--txl);border-radius:50%;animation:tybounce 1.3s infinite}
+.typdots span:nth-child(2){animation-delay:.2s}
+.typdots span:nth-child(3){animation-delay:.4s}
+@keyframes tybounce{0%,60%,100%{transform:translateY(0);opacity:.6}30%{transform:translateY(-4px);opacity:1}}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 2px 35px}
+.chip{padding:6px 12px;border:1.5px solid var(--teal);border-radius:20px;background:#fff;color:var(--teal2);font-size:11.5px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:'Sora',sans-serif}
+.chip:hover{background:var(--teal);color:#fff}
+.chip.picked{background:var(--teal);color:#fff;pointer-events:none}
+
+/* cards */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-top:5px;box-shadow:0 1px 5px rgba(0,0,0,.04)}
+.card-hd{padding:8px 12px;background:var(--teal3);border-bottom:1px solid var(--border);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--teal2);display:flex;align-items:center;gap:5px}
+.card-hd svg{width:11px;height:11px}
+.card-hd.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.card-hd.ok{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.card-bd{padding:11px 12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--border);font-size:12px;gap:8px}
+.row:last-child{border:none;padding-bottom:0}
+.rl{color:var(--txm);font-size:11.5px;flex-shrink:0}
+.rv{font-weight:600;text-align:right;font-size:12px}
+.rv.g{color:var(--green)}.rv.a{color:var(--amber)}.rv.r{color:var(--red)}
+
+/* slot grid */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+.slot{padding:7px 5px;border:1.5px solid var(--border);border-radius:8px;text-align:center;cursor:pointer;transition:all .15s;background:#fff;font-family:'Sora',sans-serif}
+.slot:hover:not(.blk){border-color:var(--teal);background:var(--teal3)}
+.slot.sel{border-color:var(--teal);background:var(--teal);color:#fff}
+.slot.blk{opacity:.4;cursor:not-allowed;background:#f8f8f8}
+.slot-t{font-size:11.5px;font-weight:600;display:block}
+.slot-s{font-size:10px;opacity:.75;margin-top:1px;display:block}
+
+/* EHR badge */
+.ehr-badge{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--green);background:#f0fdf4;border:1px solid #bbf7d0;padding:4px 9px;border-radius:20px;margin-bottom:7px}
+.ehr-badge::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;flex-shrink:0;animation:ehrsync 1.5s infinite}
+@keyframes ehrsync{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.3)}}
+
+/* checklist */
+.clist{display:flex;flex-direction:column;gap:0}
+.crow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:12.5px}
+.crow:last-child{border:none}
+.cic{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cic.done{background:#dcfce7;color:var(--green)}.cic.pend{background:#fef9c3;color:var(--amber)}.cic.todo{background:#fee2e2;color:var(--red)}
+.cic svg{width:10px;height:10px}
+.sign-btn{margin-left:auto;flex-shrink:0;padding:3px 8px;background:var(--red);color:#fff;border:none;border-radius:6px;font-size:10.5px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;white-space:nowrap}
+.sign-btn:hover{opacity:.85}
+.sign-btn.done-btn{background:var(--green);cursor:default}
+
+/* insurance card */
+.ins-vis{background:linear-gradient(135deg,#0f1f2e,#0d3b5e);border-radius:11px;padding:14px;color:#fff;font-size:12px;margin-top:6px}
+.ins-logo{font-family:'Lora',serif;font-size:14px;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.ins-act{background:rgba(16,185,129,.2);color:#6ee7b7;font-size:9.5px;padding:2px 7px;border-radius:20px;font-weight:600}
+.ins-num{font-size:12px;letter-spacing:2px;font-weight:600;margin:6px 0;opacity:.9}
+.ins-row{display:flex;justify-content:space-between;opacity:.7;font-size:11px;margin-top:3px}
+
+/* payer grid */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}
+
+/* OCR zones */
+.ocr-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px;max-width:400px}
+.ocr-zone{border:2px dashed var(--border);border-radius:10px;padding:16px 10px;text-align:center;cursor:pointer;transition:all .15s;background:#fafbfc;font-family:'Sora',sans-serif}
+.ocr-zone:hover{border-color:var(--teal);background:var(--teal3)}
+.ocr-zone.scanning{border-color:var(--amber);background:#fffbeb;cursor:default;animation:ocrscan .8s ease infinite alternate}
+.ocr-zone.done-ocr{border-color:var(--green);background:#f0fdf4;cursor:default}
+@keyframes ocrscan{from{opacity:.8}to{opacity:1}}
+.ocr-ic{font-size:22px;margin-bottom:4px}
+.ocr-lbl{font-size:12px;color:var(--txm);font-weight:500}
+.ocr-sub{font-size:10.5px;color:var(--txl);margin-top:2px}
+
+/* payment */
+.pay-card{background:#fff;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.pay-hd{padding:8px 12px;background:#fffbeb;border-bottom:1px solid #fde68a;font-size:10px;font-weight:600;color:#92400e;display:flex;align-items:center;gap:4px}
+.pay-amt{font-size:24px;font-family:'Lora',serif;color:var(--tx);padding:11px 12px 3px}
+.pay-desc{font-size:11.5px;color:var(--txm);padding:0 12px 9px;border-bottom:1px solid var(--border)}
+.pay-form{padding:10px 12px}
+.plabel{font-size:10px;font-weight:600;color:var(--txm);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.pinput{width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-family:'Sora',sans-serif;outline:none;color:var(--tx);transition:border-color .2s}
+.pinput:focus{border-color:var(--teal)}
+.pinput.err{border-color:var(--red)}
+.pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.pay-btn{width:100%;padding:10px;background:var(--teal);color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;margin-top:9px;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.pay-btn:hover{background:var(--teal2)}
+.pay-btn:disabled{background:var(--txl);cursor:not-allowed}
+.pci-note{font-size:10px;color:var(--txl);text-align:center;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:3px}
+
+/* notices */
+.nb{padding:8px 11px;border-radius:8px;font-size:12.5px;display:flex;gap:7px;align-items:flex-start;margin-top:5px;line-height:1.5}
+.nb svg{width:13px;height:13px;flex-shrink:0;margin-top:1px}
+.nb.info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.nb.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.nb.ok{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.nb.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+
+/* handoff */
+.hoff-card{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:13px;display:flex;align-items:center;gap:11px;margin-top:6px}
+.hoff-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#1e40af,#3b82f6);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:16px;color:#fff;flex-shrink:0;position:relative}
+.hoff-dot{width:9px;height:9px;background:var(--green);border-radius:50%;border:2px solid #fff;position:absolute;bottom:1px;right:1px}
+.hoff-name{font-size:13px;font-weight:600}
+.hoff-role{font-size:11px;color:var(--txm);margin-top:1px}
+.hoff-eta{margin-left:auto;font-size:11px;background:#f0fdf4;color:var(--green);padding:3px 8px;border-radius:20px;font-weight:600;flex-shrink:0}
+
+/* input bar */
+.inp-bar{background:#fff;border-top:1px solid var(--border);padding:10px 15px 12px;flex-shrink:0}
+.inp-row{display:flex;align-items:flex-end;gap:6px;background:var(--off);border:1.5px solid var(--border);border-radius:12px;padding:7px 7px 7px 12px;transition:border-color .2s}
+.inp-row:focus-within{border-color:var(--teal)}
+.chat-inp{flex:1;border:none;background:transparent;font-family:'Sora',sans-serif;font-size:13px;color:var(--tx);resize:none;outline:none;max-height:88px;line-height:1.5;padding:0}
+.chat-inp::placeholder{color:var(--txl)}
+.ic-btn{width:29px;height:29px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--txl);border-radius:7px;transition:all .15s}
+.ic-btn:hover{background:var(--border);color:var(--txm)}
+.ic-btn svg{width:15px;height:15px}
+.snd{width:32px;height:32px;background:var(--teal);border:none;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.snd:hover{background:var(--teal2)}
+.snd svg{width:14px;height:14px;color:#fff}
+.inp-hint{font-size:9.5px;color:var(--txl);text-align:center;margin-top:5px;display:flex;align-items:center;justify-content:center;gap:4px}
+.inp-hint svg{width:9px;height:9px;color:var(--teal)}
+
+/* ── RIGHT SIDEBAR ── */
+.rside{width:var(--side-w);background:#fff;border-left:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
+.rside::-webkit-scrollbar{width:3px}
+.rside::-webkit-scrollbar-thumb{background:var(--border)}
+.rsec{padding:14px;border-bottom:1px solid var(--border)}
+.rsec:last-child{border:none}
+.rtitle{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--txl);margin-bottom:9px}
+.ptblock{display:flex;gap:8px;align-items:center;margin-bottom:9px}
+.ptbig{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),#0077b6);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:15px;color:#fff;flex-shrink:0}
+.ptbigname{font-size:13px;font-weight:600}
+.ptbigdob{font-size:10.5px;color:var(--txm)}
+.mrow2{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid var(--off);gap:6px}
+.mrow2:last-child{border:none}
+.mk{color:var(--txm);flex-shrink:0}.mv{font-weight:500;font-size:11px;text-align:right}
+.mv.g{color:var(--green)}.mv.a{color:var(--amber)}
+.psteps{display:flex;flex-direction:column;gap:5px}
+.pstep{display:flex;align-items:center;gap:7px;font-size:11px}
+.pdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pdot.dn{background:var(--green)}.pdot.ac{background:var(--teal);box-shadow:0 0 0 3px var(--teal3)}.pdot.pe{background:var(--border)}
+.plbl{color:var(--tx)}.plbl.dn{color:var(--txm);text-decoration:line-through}.plbl.ac{font-weight:600;color:var(--teal2)}.plbl.pe{color:var(--txm)}
+.appt-card{background:var(--teal3);border-radius:8px;padding:10px}
+.appt-time{font-size:12px;font-weight:600;color:var(--teal2)}
+.appt-dtl{font-size:10.5px;color:var(--txm);margin-top:1px}
+.appt-tags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.atag{font-size:9.5px;padding:2px 6px;border-radius:20px;background:#fff;border:1px solid var(--border);color:var(--txm)}
+.atag.warn{background:#fffbeb;border-color:#fde68a;color:#92400e;cursor:pointer}
+.cbrow{display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:3px 0}
+.cbadge{font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:20px}
+.cbadge.ok{background:#dcfce7;color:#166534}.cbadge.blue{background:#dbeafe;color:#1e40af}.cbadge.warn{background:#fef9c3;color:#92400e}
+.ch-tags{display:flex;flex-wrap:wrap;gap:4px}
+.ch-tag{font-size:9.5px;padding:2px 6px;border-radius:20px;border:1px solid var(--border);color:var(--txm);background:var(--off)}
+.ch-tag.live{background:var(--teal3);border-color:var(--teal);color:var(--teal2);font-weight:500}
+
+/* ── ADMIN PANELS ── */
+.adm-layout{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--off)}
+.adm-top{background:#fff;border-bottom:1px solid var(--border);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:12px}
+.adm-ttl{font-family:'Lora',serif;font-size:19px;color:var(--tx)}
+.adm-sub{font-size:11.5px;color:var(--txm);margin-top:1px}
+.adm-body{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:14px}
+.adm-body::-webkit-scrollbar{width:4px}
+.adm-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.ac{background:#fff;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.ach{padding:11px 14px;background:var(--off);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.act{font-size:13px;font-weight:600;color:var(--tx)}
+.acs{font-size:11px;color:var(--txm);margin-top:1px}
+.acb{padding:13px 14px}
+.prow{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)}
+.prow:last-child{border:none}
+.pav{width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:13px;color:#fff;flex-shrink:0}
+.pnm{font-size:12.5px;font-weight:600;color:var(--tx)}
+.psp{font-size:11px;color:var(--txm)}
+.ptags{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:180px}
+.ptag{padding:2px 6px;border-radius:20px;font-size:10px;font-weight:500;white-space:nowrap}
+.ptag.buf{background:#fef9c3;color:#92400e}.ptag.blk{background:#fee2e2;color:#991b1b}.ptag.tel{background:#dbeafe;color:#1e40af}
+.edbtn{padding:4px 10px;border:1.5px solid var(--border);border-radius:6px;background:transparent;font-size:11px;cursor:pointer;color:var(--txm);font-family:'Sora',sans-serif;transition:all .15s;flex-shrink:0}
+.edbtn:hover{border-color:var(--teal);color:var(--teal)}
+.frow{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.flbl{font-size:12px;color:var(--txm);min-width:145px}
+.fctl{flex:1;display:flex;align-items:center;gap:6px}
+.finp{padding:6px 9px;border:1.5px solid var(--border);border-radius:7px;font-size:12px;color:var(--tx);font-family:'Sora',sans-serif;outline:none;width:65px;transition:border-color .2s}
+.finp:focus{border-color:var(--teal)}
+.funit{font-size:11px;color:var(--txm)}
+.togrow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)}
+.togrow:last-child{border:none}
+.toglbl{font-size:12.5px;color:var(--tx)}.togsub{font-size:10.5px;color:var(--txm)}
+.tog{position:relative;display:inline-block;width:36px;height:20px;flex-shrink:0}
+.tog input{position:absolute;opacity:0;width:0;height:0}
+.tog-track{position:absolute;inset:0;background:var(--border);border-radius:10px;cursor:pointer;transition:background .2s}
+.tog-thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;pointer-events:none;transition:transform .2s}
+.tog input:checked+.tog-track{background:var(--teal)}
+.tog input:checked+.tog-track+.tog-thumb{transform:translateX(16px)}
+.blkrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px}
+.blkrow:last-child{border:none}
+.blkday{font-weight:600;color:var(--tx);min-width:68px}
+.blktime{color:var(--txm);flex:1}
+.blkrsn{padding:2px 6px;border-radius:20px;font-size:10px;font-weight:600;background:#fee2e2;color:#991b1b;flex-shrink:0}
+.addblk{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:7px;border:1.5px dashed var(--border);border-radius:8px;background:transparent;cursor:pointer;font-size:12px;color:var(--txm);font-family:'Sora',sans-serif;transition:all .15s;margin-top:7px}
+.addblk:hover{border-color:var(--teal);color:var(--teal);background:var(--teal3)}
+.savebtn{padding:7px 18px;background:var(--teal);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;transition:all .15s;flex-shrink:0}
+.savebtn:hover{background:var(--teal2)}
+.slbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--txl);margin-bottom:8px}
+.chgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.chcard{padding:11px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:all .15s}
+.chcard.live{border-color:var(--teal);background:var(--teal3)}
+.chcard:hover:not(.live){border-color:var(--teal)}
+.chic{font-size:17px;margin-bottom:4px}
+.chname{font-size:12px;font-weight:600;color:var(--tx)}
+.chst{font-size:10.5px;margin-top:2px}
+.chst.on{color:var(--green)}.chst.soon{color:var(--amber)}
+
+/* BAA */
+.baa-hero{background:linear-gradient(135deg,#0f1f2e,#1e4d7b);border-radius:12px;padding:22px;color:#fff}
+.baa-htl{font-family:'Lora',serif;font-size:20px;margin-bottom:5px}
+.baa-sub{font-size:12px;opacity:.8;line-height:1.6}
+.baa-chips{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.baa-chip{padding:3px 11px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(255,255,255,.14)}
+.baa-chip.signed{background:rgba(16,185,129,.2);color:#6ee7b7}
+.baa-cl{padding:9px 0;border-bottom:1px solid var(--border)}
+.baa-cl:last-child{border:none}
+.baa-ct{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:2px}
+.baa-cx{font-size:12px;color:var(--txm);line-height:1.6}
+.baa-sigs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.baa-sig{border:1px solid var(--border);border-radius:8px;padding:11px}
+.baa-slbl{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--txm);margin-bottom:4px}
+.baa-sname{font-family:'Lora',serif;font-size:16px;color:var(--teal2);margin-bottom:2px}
+.baa-smeta{font-size:10.5px;color:var(--txl);line-height:1.5}
+.dl-btn{display:flex;align-items:center;gap:5px;padding:6px 13px;border:1.5px solid var(--border);border-radius:8px;background:transparent;cursor:pointer;font-size:12px;font-weight:500;color:var(--txm);font-family:'Sora',sans-serif;transition:all .15s;flex-shrink:0}
+.dl-btn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal3)}
+.dl-btn svg{width:12px;height:12px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cc{background:#fff;border:1px solid var(--border);border-radius:8px;padding:11px}
+.cc-ic{font-size:16px;margin-bottom:4px}
+.cc-t{font-size:12px;font-weight:600;color:var(--tx)}
+.cc-v{font-size:11px;color:var(--txm);margin-top:2px;line-height:1.4}
+.cc-b{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:600;background:#dcfce7;color:#166534}
+.mfa-box{background:var(--navy);border-radius:10px;padding:15px;color:#fff}
+.mfa-ttl{font-size:13px;font-weight:600;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.mfa-ttl svg{width:14px;height:14px;color:var(--teal)}
+.mfa-steps{display:flex;flex-direction:column;gap:7px}
+.mfa-step{display:flex;align-items:center;gap:8px;font-size:11.5px}
+.mfa-n{width:20px;height:20px;border-radius:50%;background:rgba(0,201,167,.2);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.mfa-tx{color:rgba(255,255,255,.75)}
+.totp-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:11px;text-align:center;margin-top:10px}
+.totp-code{font-size:25px;font-weight:700;letter-spacing:5px;color:var(--teal);font-family:'Lora',serif}
+.totp-lbl{font-size:10px;color:rgba(255,255,255,.4);margin-top:2px}
+.totp-bar{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:7px;overflow:hidden}
+.totp-fill{height:100%;background:var(--teal);border-radius:2px;animation:totpclock 30s linear infinite}
+@keyframes totpclock{from{width:100%}to{width:0%}}
+
+/* api status */
+.api-badge{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;padding:2px 7px;border-radius:20px;font-weight:600;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.api-badge.loading{background:#fef9c3;color:#92400e;border-color:#fde68a}
+
+/* ── CONSENT MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(15,31,46,.6);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(3px)}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal-box{background:#fff;border-radius:18px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow-y:auto;box-shadow:0 28px 70px rgba(0,0,0,.22);transform:translateY(10px) scale(.98);transition:transform .22s}
+.modal-bg.open .modal-box{transform:translateY(0) scale(1)}
+.modal-box::-webkit-scrollbar{width:3px}
+.modal-box::-webkit-scrollbar-thumb{background:var(--border)}
+.modal-hd{padding:20px 22px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.modal-ttl{font-family:'Lora',serif;font-size:20px;color:var(--tx);margin-bottom:2px}
+.modal-sub{font-size:12px;color:var(--txm)}
+.modal-close{width:28px;height:28px;border:1.5px solid var(--border);background:transparent;border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--txm);flex-shrink:0}
+.modal-close svg{width:12px;height:12px}
+.modal-bd{padding:14px 22px 24px}
+.modal-prog{display:flex;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:15px}
+.mstab{flex:1;padding:7px 0;text-align:center;font-size:11px;font-weight:500;color:var(--txm);background:var(--off);border-right:1px solid var(--border);transition:all .2s}
+.mstab:last-child{border:none}
+.mstab.active{background:var(--teal);color:#fff}
+.mstab.done{background:var(--teal3);color:var(--teal2)}
+.doc-scroll{background:#fafbfc;border:1px solid var(--border);border-radius:8px;padding:12px;max-height:140px;overflow-y:auto;font-size:12px;line-height:1.75;color:var(--txm);margin-bottom:9px}
+.doc-scroll::-webkit-scrollbar{width:3px}
+.doc-scroll::-webkit-scrollbar-thumb{background:var(--border)}
+.ck{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)}
+.ck:last-of-type{border:none}
+.ck input[type=checkbox]{margin-top:2px;accent-color:var(--teal);width:14px;height:14px;flex-shrink:0;cursor:pointer}
+.ck-tx{font-size:12.5px;line-height:1.5;color:var(--tx)}
+.ck-tx small{display:block;font-size:10.5px;color:var(--txm);margin-top:1px}
+.sig-lbl{font-size:12px;font-weight:600;color:var(--tx);margin:11px 0 5px;display:block}
+.sig-wrap{position:relative;border:2px solid var(--border);border-radius:8px;background:#fff;cursor:crosshair;overflow:hidden;transition:border-color .2s}
+.sig-wrap:hover,.sig-wrap.drawing{border-color:var(--teal)}
+.sig-wrap.signed{border-color:var(--green);background:#f0fdf4}
+canvas.sigcv{display:block;width:100%;height:82px;touch-action:none}
+.sig-ph{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Lora',serif;font-size:19px;color:var(--txl);pointer-events:none;transition:opacity .2s}
+.sig-wrap.signed .sig-ph,.sig-wrap.drawing .sig-ph{opacity:0}
+.sig-clr{position:absolute;bottom:5px;right:7px;font-size:10px;color:var(--txl);cursor:pointer;background:rgba(255,255,255,.9);border:none;font-family:'Sora',sans-serif;padding:1px 5px;border-radius:3px;z-index:2}
+.sig-meta{font-size:10px;color:var(--txl);margin-top:3px}
+.modal-cta{width:100%;padding:11px;background:var(--teal);color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;margin-top:13px;font-family:'Sora',sans-serif;transition:all .15s}
+.modal-cta:hover{background:var(--teal2)}
+.modal-cta:disabled{background:var(--border);color:var(--txl);cursor:not-allowed}
+
+/* ── RESPONSIVE BREAKPOINTS ── */
+
+/* 1400px — slightly tighten sidebar */
+@media (max-width:1400px){
+  :root{--side-w:240px}
+}
+
+/* 1200px — hide right sidebar */
+@media (max-width:1200px){
+  .rside{display:none}
+  .mrow.bot{max-width:90%}
+}
+
+/* 1050px — narrow nav */
+@media (max-width:1050px){
+  :root{--nav-w:180px}
+  .nav-item{font-size:11.5px}
+  .enc-pill{display:none}
+  .adm-top{padding:11px 16px}
+  .adm-body{padding:14px 16px}
+}
+
+/* 900px — icon-only nav */
+@media (max-width:900px){
+  :root{--nav-w:52px}
+  .nav-sec,.nav-lbl,.nbadge,.nav-foot{display:none}
+  .nav-item{justify-content:center;padding:10px;margin:2px 4px}
+  .nav-item svg{width:16px;height:16px}
+  .hdr-tabs .htab:not(.active){display:none}
+  .staff-btn span{display:none}
+  .admin-label span{display:none}
+  .admin-right-pill{display:none}
+}
+
+/* 768px — stack header, full-width chat */
+@media (max-width:768px){
+  :root{--nav-w:0px}
+  .nav{display:none}
+  .hdr{padding:0 14px;gap:8px;height:52px}
+  .hdr-admin{height:36px;padding:0 14px}
+  .logo-name{font-size:15px}
+  .hdr-tabs{display:none}
+  .hdr-admin-tabs .atab{font-size:11px;padding:4px 9px}
+  .msgs{padding:12px}
+  .mrow.bot,.mrow.user{max-width:95%}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .pgrid,.ocr-grid,.pgrid2,.cgrid,.chgrid,.baa-sigs{grid-template-columns:1fr}
+  .modal-box{border-radius:14px}
+  .adm-body{padding:12px}
+  /* show panel via bottom tab bar */
+  .panel-tabs{display:flex !important}
+}
+
+/* mobile tab bar (hidden on desktop) */
+.panel-tabs{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);border-top:1px solid rgba(255,255,255,.1);z-index:200;height:52px}
+.ptab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:rgba(255,255,255,.4);font-size:9.5px;transition:all .15s}
+.ptab svg{width:18px;height:18px}
+.ptab.active{color:var(--teal)}
+
+/* Add bottom padding on mobile so content clears the tab bar */
+@media (max-width:768px){
+  .main{padding-bottom:52px}
+  .modal-bg{padding-bottom:68px}
+}
+
+/* ── HEADER (continued) ── */
+.hdr{background:var(--navy);height:56px;display:flex;align-items:center;padding:0 22px;gap:14px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-dot{width:30px;height:30px;background:linear-gradient(135deg,var(--teal),#00e5c5);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-dot svg{width:17px;height:17px;color:var(--navy)}
+.logo-name{font-family:'Lora',serif;font-size:18px;color:#fff;letter-spacing:-.2px}
+.logo-badge{font-size:9px;background:rgba(0,201,167,.2);color:var(--teal);padding:2px 7px;border-radius:20px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.hdr-tabs{display:flex;gap:2px;margin-left:20px}
+.htab{padding:6px 13px;border-radius:6px;font-size:12px;font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;border:none;background:transparent;transition:all .15s}
+.htab:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.06)}
+.htab.active{color:var(--teal);background:rgba(0,201,167,.15)}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:9px}
+.enc-pill{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--teal);background:rgba(0,201,167,.12);padding:4px 9px;border-radius:20px;border:1px solid rgba(0,201,167,.25)}
+.enc-pill svg{width:9px;height:9px}
+.staff-btn{display:flex;align-items:center;gap:5px;padding:6px 13px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);border-radius:8px;color:#fca5a5;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s}
+.staff-btn:hover{background:rgba(239,68,68,.2)}
+.staff-btn svg{width:13px;height:13px}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;overflow:hidden}
+
+/* ── LEFT NAV ── */
+.nav{width:216px;background:var(--navy2);display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.nav-sec{padding:15px 13px 3px;font-size:9px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.22);font-weight:600}
+.nav-item{display:flex;align-items:center;gap:8px;padding:8px 13px;margin:1px 7px;border-radius:8px;cursor:pointer;color:rgba(255,255,255,.44);font-size:12.5px;transition:all .15s;position:relative}
+.nav-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8)}
+.nav-item.active{background:rgba(0,201,167,.15);color:var(--teal)}
+.nav-item svg{width:14px;height:14px;flex-shrink:0}
+.nbadge{position:absolute;right:9px;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:20px;color:#fff;background:var(--red)}
+.nbadge.am{background:var(--amber)}
+.nav-foot{margin-top:auto;padding:13px 9px;border-top:1px solid rgba(255,255,255,.06)}
+.pt-pill{display:flex;align-items:center;gap:8px;padding:8px 11px;background:rgba(255,255,255,.05);border-radius:9px;border:1px solid rgba(255,255,255,.06)}
+.pt-av{width:31px;height:31px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),#0077b6);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:13px;color:#fff;flex-shrink:0}
+.pt-name{font-size:12px;font-weight:500;color:#fff}
+.pt-id{font-size:10px;color:rgba(255,255,255,.3)}
+.online-dot{width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:auto;box-shadow:0 0 0 2px rgba(16,185,129,.3)}
+
+/* ── PANELS ── */
+.content{flex:1;display:flex;overflow:hidden}
+.panel{display:none;flex:1;overflow:hidden}
+.panel.active{display:flex}
+
+/* ── CHAT LAYOUT ── */
+.chat-layout{flex:1;display:flex;overflow:hidden}
+.chat-main{flex:1;display:flex;flex-direction:column;background:var(--off);overflow:hidden}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}
+.msgs::-webkit-scrollbar{width:4px}
+.msgs::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ── MESSAGES ── */
+.day-sep{text-align:center;font-size:10px;color:var(--txl);font-weight:500;letter-spacing:.5px;text-transform:uppercase;position:relative;margin:2px 0}
+.day-sep::before,.day-sep::after{content:'';position:absolute;top:50%;width:calc(50% - 56px);height:1px;background:var(--border)}
+.day-sep::before{left:0}.day-sep::after{right:0}
+.mrow{display:flex;gap:8px;align-items:flex-end;animation:mfade .28s ease both}
+.mrow.bot{align-self:flex-start;max-width:84%}
+.mrow.user{align-self:flex-end;flex-direction:row-reverse;max-width:70%}
+.mav{width:27px;height:27px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.mav.bot{background:linear-gradient(135deg,var(--teal2),#0077b6);color:#fff}
+.mav.user{background:linear-gradient(135deg,#334155,#475569);color:#fff;font-family:'Lora',serif}
+.mbody{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mrow.user .mbody{align-items:flex-end}
+.bubble{padding:10px 14px;border-radius:var(--r);font-size:13px;line-height:1.65;word-break:break-word}
+.bot .bubble{background:#fff;border:1px solid var(--border);border-bottom-left-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.user .bubble{background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.mtime{font-size:10px;color:var(--txl);padding:0 2px}
+@keyframes mfade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* typing */
+.typrow{display:flex;gap:8px;align-items:center}
+.typdots{background:#fff;border:1px solid var(--border);padding:11px 15px;border-radius:var(--r);border-bottom-left-radius:4px;display:flex;gap:4px;align-items:center}
+.typdots span{width:5px;height:5px;background:var(--txl);border-radius:50%;animation:tybounce 1.3s infinite}
+.typdots span:nth-child(2){animation-delay:.2s}
+.typdots span:nth-child(3){animation-delay:.4s}
+@keyframes tybounce{0%,60%,100%{transform:translateY(0);opacity:.6}30%{transform:translateY(-4px);opacity:1}}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 2px 35px}
+.chip{padding:6px 13px;border:1.5px solid var(--teal);border-radius:20px;background:#fff;color:var(--teal2);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:'Sora',sans-serif}
+.chip:hover{background:var(--teal);color:#fff}
+.chip.picked{background:var(--teal);color:#fff;pointer-events:none}
+
+/* cards */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-top:5px;box-shadow:0 1px 5px rgba(0,0,0,.04)}
+.card-hd{padding:9px 13px;background:var(--teal3);border-bottom:1px solid var(--border);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--teal2);display:flex;align-items:center;gap:5px}
+.card-hd svg{width:11px;height:11px}
+.card-hd.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.card-hd.ok{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.card-bd{padding:12px 13px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+.row:last-child{border:none;padding-bottom:0}
+.rl{color:var(--txm);font-size:12px}
+.rv{font-weight:600}
+.rv.g{color:var(--green)}.rv.a{color:var(--amber)}.rv.r{color:var(--red)}
+
+/* slot grid */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+.slot{padding:8px 6px;border:1.5px solid var(--border);border-radius:9px;text-align:center;cursor:pointer;transition:all .15s;background:#fff;font-family:'Sora',sans-serif}
+.slot:hover:not(.blk){border-color:var(--teal);background:var(--teal3)}
+.slot.sel{border-color:var(--teal);background:var(--teal);color:#fff}
+.slot.blk{opacity:.4;cursor:not-allowed;background:#f8f8f8}
+.slot-t{font-size:12px;font-weight:600;display:block}
+.slot-s{font-size:10px;opacity:.75;margin-top:1px;display:block}
+
+/* EHR badge */
+.ehr-badge{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--green);background:#f0fdf4;border:1px solid #bbf7d0;padding:4px 9px;border-radius:20px;margin-bottom:7px}
+.ehr-badge::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;animation:ehrsync 1.5s infinite}
+@keyframes ehrsync{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.3)}}
+
+/* checklist */
+.clist{display:flex;flex-direction:column;gap:0}
+.crow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:12.5px}
+.crow:last-child{border:none}
+.cic{width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cic.done{background:#dcfce7;color:var(--green)}.cic.pend{background:#fef9c3;color:var(--amber)}.cic.todo{background:#fee2e2;color:var(--red)}
+.cic svg{width:10px;height:10px}
+.sign-btn{margin-left:auto;padding:3px 9px;background:var(--red);color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;white-space:nowrap}
+.sign-btn:hover{background:#dc2626}
+.sign-btn.done-btn{background:var(--green);cursor:default}
+
+/* insurance card visual */
+.ins-vis{background:linear-gradient(135deg,#0f1f2e,#0d3b5e);border-radius:11px;padding:14px;color:#fff;font-size:12px;margin-top:6px}
+.ins-logo{font-family:'Lora',serif;font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.ins-act{background:rgba(16,185,129,.2);color:#6ee7b7;font-size:9.5px;padding:2px 7px;border-radius:20px;font-weight:600}
+.ins-num{font-size:13px;letter-spacing:2px;font-weight:600;margin:7px 0;opacity:.9}
+.ins-row{display:flex;justify-content:space-between;opacity:.7;font-size:11px;margin-top:3px}
+
+/* payer grid */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+
+/* OCR zones */
+.ocr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px;max-width:400px}
+.ocr-zone{border:2px dashed var(--border);border-radius:11px;padding:18px 12px;text-align:center;cursor:pointer;transition:all .15s;background:#fafbfc;font-family:'Sora',sans-serif}
+.ocr-zone:hover{border-color:var(--teal);background:var(--teal3)}
+.ocr-zone.scanning{border-color:var(--amber);background:#fffbeb;cursor:default;animation:ocrscan .8s ease infinite alternate}
+.ocr-zone.done-ocr{border-color:var(--green);background:#f0fdf4;cursor:default}
+@keyframes ocrscan{from{opacity:.8}to{opacity:1}}
+.ocr-ic{font-size:24px;margin-bottom:5px}
+.ocr-lbl{font-size:12px;color:var(--txm);font-weight:500}
+.ocr-sub{font-size:10.5px;color:var(--txl);margin-top:2px}
+
+/* payment */
+.pay-card{background:#fff;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.pay-hd{padding:9px 13px;background:#fffbeb;border-bottom:1px solid #fde68a;font-size:10px;font-weight:600;color:#92400e;display:flex;align-items:center;gap:4px}
+.pay-amt{font-size:26px;font-family:'Lora',serif;color:var(--tx);padding:12px 13px 3px}
+.pay-desc{font-size:11.5px;color:var(--txm);padding:0 13px 9px;border-bottom:1px solid var(--border)}
+.pay-form{padding:11px 13px}
+.plabel{font-size:10.5px;font-weight:600;color:var(--txm);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.pinput{width:100%;padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:'Sora',sans-serif;outline:none;color:var(--tx);transition:border-color .2s}
+.pinput:focus{border-color:var(--teal)}
+.pinput.err{border-color:var(--red)}
+.pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+.pay-btn{width:100%;padding:11px;background:var(--teal);color:#fff;border:none;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;margin-top:10px;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.pay-btn:hover{background:var(--teal2)}
+.pay-btn:disabled{background:var(--txl);cursor:not-allowed}
+.pci-note{font-size:10px;color:var(--txl);text-align:center;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:3px}
+
+/* notices */
+.nb{padding:8px 12px;border-radius:8px;font-size:12.5px;display:flex;gap:7px;align-items:flex-start;margin-top:5px;line-height:1.5}
+.nb svg{width:13px;height:13px;flex-shrink:0;margin-top:1px}
+.nb.info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.nb.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.nb.ok{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.nb.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+
+/* handoff card */
+.hoff-card{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:14px;display:flex;align-items:center;gap:12px;margin-top:6px}
+.hoff-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1e40af,#3b82f6);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:17px;color:#fff;flex-shrink:0;position:relative}
+.hoff-dot{width:9px;height:9px;background:var(--green);border-radius:50%;border:2px solid #fff;position:absolute;bottom:1px;right:1px}
+.hoff-name{font-size:13px;font-weight:600}
+.hoff-role{font-size:11px;color:var(--txm);margin-top:1px}
+.hoff-eta{margin-left:auto;font-size:11px;background:#f0fdf4;color:var(--green);padding:3px 9px;border-radius:20px;font-weight:600}
+
+/* input bar */
+.inp-bar{background:#fff;border-top:1px solid var(--border);padding:11px 17px 13px;flex-shrink:0}
+.inp-row{display:flex;align-items:flex-end;gap:7px;background:var(--off);border:1.5px solid var(--border);border-radius:13px;padding:7px 7px 7px 13px;transition:border-color .2s}
+.inp-row:focus-within{border-color:var(--teal)}
+.chat-inp{flex:1;border:none;background:transparent;font-family:'Sora',sans-serif;font-size:13px;color:var(--tx);resize:none;outline:none;max-height:90px;line-height:1.5;padding:0}
+.chat-inp::placeholder{color:var(--txl)}
+.ic-btn{width:30px;height:30px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--txl);border-radius:7px;transition:all .15s}
+.ic-btn:hover{background:var(--border);color:var(--txm)}
+.ic-btn svg{width:16px;height:16px}
+.snd{width:33px;height:33px;background:var(--teal);border:none;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.snd:hover{background:var(--teal2)}
+.snd svg{width:14px;height:14px;color:#fff}
+.inp-hint{font-size:10px;color:var(--txl);text-align:center;margin-top:5px;display:flex;align-items:center;justify-content:center;gap:4px}
+.inp-hint svg{width:9px;height:9px;color:var(--teal)}
+
+/* ── RIGHT SIDEBAR ── */
+.rside{width:264px;background:#fff;border-left:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
+.rside::-webkit-scrollbar{width:3px}
+.rside::-webkit-scrollbar-thumb{background:var(--border)}
+.rsec{padding:15px;border-bottom:1px solid var(--border)}
+.rsec:last-child{border:none}
+.rtitle{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--txl);margin-bottom:10px}
+.ptblock{display:flex;gap:9px;align-items:center;margin-bottom:10px}
+.ptbig{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),#0077b6);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:16px;color:#fff}
+.ptbigname{font-size:13.5px;font-weight:600}
+.ptbigdob{font-size:11px;color:var(--txm)}
+.mrow2{display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0;border-bottom:1px solid var(--off)}
+.mrow2:last-child{border:none}
+.mk{color:var(--txm)}.mv{font-weight:500;font-size:11.5px;text-align:right;max-width:130px}
+.mv.g{color:var(--green)}.mv.a{color:var(--amber)}
+.psteps{display:flex;flex-direction:column;gap:6px}
+.pstep{display:flex;align-items:center;gap:7px;font-size:11.5px}
+.pdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pdot.dn{background:var(--green)}.pdot.ac{background:var(--teal);box-shadow:0 0 0 3px var(--teal3)}.pdot.pe{background:var(--border)}
+.plbl{color:var(--tx)}.plbl.dn{color:var(--txm);text-decoration:line-through}.plbl.ac{font-weight:600;color:var(--teal2)}.plbl.pe{color:var(--txm)}
+.appt-card{background:var(--teal3);border-radius:9px;padding:11px}
+.appt-time{font-size:12.5px;font-weight:600;color:var(--teal2)}
+.appt-dtl{font-size:11px;color:var(--txm);margin-top:2px}
+.appt-tags{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.atag{font-size:10px;padding:2px 7px;border-radius:20px;background:#fff;border:1px solid var(--border);color:var(--txm)}
+.atag.warn{background:#fffbeb;border-color:#fde68a;color:#92400e;cursor:pointer}
+.cbrow{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;padding:3px 0}
+.cbadge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px}
+.cbadge.ok{background:#dcfce7;color:#166534}.cbadge.blue{background:#dbeafe;color:#1e40af}.cbadge.warn{background:#fef9c3;color:#92400e}
+.ch-tags{display:flex;flex-wrap:wrap;gap:4px}
+.ch-tag{font-size:10px;padding:2px 7px;border-radius:20px;border:1px solid var(--border);color:var(--txm);background:var(--off)}
+.ch-tag.live{background:var(--teal3);border-color:var(--teal);color:var(--teal2);font-weight:500}
+
+/* ── ADMIN VIEWS ── */
+.adm-layout{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--off)}
+.adm-top{background:#fff;border-bottom:1px solid var(--border);padding:14px 26px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.adm-ttl{font-family:'Lora',serif;font-size:20px;color:var(--tx)}
+.adm-sub{font-size:12px;color:var(--txm);margin-top:1px}
+.adm-body{flex:1;overflow-y:auto;padding:20px 26px;display:flex;flex-direction:column;gap:16px}
+.adm-body::-webkit-scrollbar{width:3px}
+.adm-body::-webkit-scrollbar-thumb{background:var(--border)}
+.ac{background:#fff;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.ach{padding:12px 16px;background:var(--off);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.act{font-size:13px;font-weight:600;color:var(--tx)}
+.acs{font-size:11px;color:var(--txm);margin-top:1px}
+.acb{padding:14px 16px}
+.prow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.prow:last-child{border:none}
+.pav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:13px;color:#fff;flex-shrink:0}
+.pnm{font-size:13px;font-weight:600;color:var(--tx)}
+.psp{font-size:11px;color:var(--txm)}
+.ptags{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:190px}
+.ptag{padding:2px 7px;border-radius:20px;font-size:10.5px;font-weight:500;white-space:nowrap}
+.ptag.buf{background:#fef9c3;color:#92400e}.ptag.blk{background:#fee2e2;color:#991b1b}.ptag.tel{background:#dbeafe;color:#1e40af}
+.edbtn{padding:4px 11px;border:1.5px solid var(--border);border-radius:7px;background:transparent;font-size:11px;cursor:pointer;color:var(--txm);font-family:'Sora',sans-serif;transition:all .15s}
+.edbtn:hover{border-color:var(--teal);color:var(--teal)}
+.frow{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.flbl{font-size:12px;color:var(--txm);min-width:150px}
+.fctl{flex:1;display:flex;align-items:center;gap:6px}
+.finp{padding:6px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:12.5px;color:var(--tx);font-family:'Sora',sans-serif;outline:none;width:70px;transition:border-color .2s}
+.finp:focus{border-color:var(--teal)}
+.funit{font-size:11px;color:var(--txm)}
+.togrow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)}
+.togrow:last-child{border:none}
+.toglbl{font-size:12.5px;color:var(--tx)}.togsub{font-size:11px;color:var(--txm)}
+.tog{position:relative;display:inline-block;width:37px;height:20px;flex-shrink:0}
+.tog input{position:absolute;opacity:0;width:0;height:0}
+.tog-track{position:absolute;inset:0;background:var(--border);border-radius:10px;cursor:pointer;transition:background .2s}
+.tog-thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;pointer-events:none;transition:transform .2s}
+.tog input:checked+.tog-track{background:var(--teal)}
+.tog input:checked+.tog-track+.tog-thumb{transform:translateX(17px)}
+.blkrow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px}
+.blkrow:last-child{border:none}
+.blkday{font-weight:600;color:var(--tx);min-width:72px}
+.blktime{color:var(--txm);flex:1}
+.blkrsn{padding:2px 7px;border-radius:20px;font-size:10px;font-weight:600;background:#fee2e2;color:#991b1b}
+.addblk{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:7px;border:1.5px dashed var(--border);border-radius:8px;background:transparent;cursor:pointer;font-size:12px;color:var(--txm);font-family:'Sora',sans-serif;transition:all .15s;margin-top:8px}
+.addblk:hover{border-color:var(--teal);color:var(--teal);background:var(--teal3)}
+.savebtn{padding:8px 20px;background:var(--teal);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Sora',sans-serif;transition:all .15s}
+.savebtn:hover{background:var(--teal2)}
+.slbl{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--txl);margin-bottom:8px}
+.chgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chcard{padding:12px;border:1.5px solid var(--border);border-radius:9px;cursor:pointer;transition:all .15s}
+.chcard.live{border-color:var(--teal);background:var(--teal3)}
+.chcard:hover:not(.live){border-color:var(--teal)}
+.chic{font-size:18px;margin-bottom:4px}
+.chname{font-size:12.5px;font-weight:600;color:var(--tx)}
+.chst{font-size:11px;margin-top:2px}
+.chst.on{color:var(--green)}.chst.soon{color:var(--amber)}
+
+/* BAA */
+.baa-hero{background:linear-gradient(135deg,#0f1f2e,#1e4d7b);border-radius:13px;padding:24px;color:#fff}
+.baa-htl{font-family:'Lora',serif;font-size:21px;margin-bottom:5px}
+.baa-sub{font-size:12.5px;opacity:.8;line-height:1.6}
+.baa-chips{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.baa-chip{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(255,255,255,.14)}
+.baa-chip.signed{background:rgba(16,185,129,.2);color:#6ee7b7}
+.baa-cl{padding:10px 0;border-bottom:1px solid var(--border)}
+.baa-cl:last-child{border:none}
+.baa-ct{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:3px}
+.baa-cx{font-size:12px;color:var(--txm);line-height:1.6}
+.baa-sigs{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+.baa-sig{border:1px solid var(--border);border-radius:9px;padding:12px}
+.baa-slbl{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--txm);margin-bottom:5px}
+.baa-sname{font-family:'Lora',serif;font-size:17px;color:var(--teal2);margin-bottom:2px}
+.baa-smeta{font-size:10.5px;color:var(--txl);line-height:1.5}
+.dl-btn{display:flex;align-items:center;gap:5px;padding:7px 14px;border:1.5px solid var(--border);border-radius:8px;background:transparent;cursor:pointer;font-size:12px;font-weight:500;color:var(--txm);font-family:'Sora',sans-serif;transition:all .15s}
+.dl-btn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal3)}
+.dl-btn svg{width:13px;height:13px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc{background:#fff;border:1px solid var(--border);border-radius:9px;padding:12px}
+.cc-ic{font-size:17px;margin-bottom:5px}
+.cc-t{font-size:12px;font-weight:600;color:var(--tx)}
+.cc-v{font-size:11px;color:var(--txm);margin-top:2px;line-height:1.4}
+.cc-b{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:600;background:#dcfce7;color:#166534}
+.mfa-box{background:var(--navy);border-radius:11px;padding:16px;color:#fff}
+.mfa-ttl{font-size:13.5px;font-weight:600;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.mfa-ttl svg{width:15px;height:15px;color:var(--teal)}
+.mfa-steps{display:flex;flex-direction:column;gap:7px}
+.mfa-step{display:flex;align-items:center;gap:9px;font-size:11.5px}
+.mfa-n{width:21px;height:21px;border-radius:50%;background:rgba(0,201,167,.2);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;flex-shrink:0}
+.mfa-tx{color:rgba(255,255,255,.75)}
+.totp-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:11px;text-align:center;margin-top:11px}
+.totp-code{font-size:26px;font-weight:700;letter-spacing:5px;color:var(--teal);font-family:'Lora',serif}
+.totp-lbl{font-size:10px;color:rgba(255,255,255,.4);margin-top:2px}
+.totp-bar{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:7px;overflow:hidden}
+.totp-fill{height:100%;background:var(--teal);border-radius:2px;animation:totpclock 30s linear infinite}
+@keyframes totpclock{from{width:100%}to{width:0%}}
+
+/* ── CONSENT MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(15,31,46,.6);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(3px)}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal-box{background:#fff;border-radius:18px;width:560px;max-height:88vh;overflow-y:auto;box-shadow:0 28px 70px rgba(0,0,0,.22);transform:translateY(10px) scale(.98);transition:transform .22s}
+.modal-bg.open .modal-box{transform:translateY(0) scale(1)}
+.modal-box::-webkit-scrollbar{width:3px}
+.modal-box::-webkit-scrollbar-thumb{background:var(--border)}
+.modal-hd{padding:22px 24px 0;display:flex;align-items:flex-start;justify-content:space-between}
+.modal-ttl{font-family:'Lora',serif;font-size:21px;color:var(--tx);margin-bottom:2px}
+.modal-sub{font-size:12px;color:var(--txm)}
+.modal-close{width:29px;height:29px;border:1.5px solid var(--border);background:transparent;border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--txm)}
+.modal-close svg{width:13px;height:13px}
+.modal-bd{padding:16px 24px 26px}
+.modal-prog{display:flex;border-radius:9px;overflow:hidden;border:1px solid var(--border);margin-bottom:17px}
+.mstab{flex:1;padding:8px 0;text-align:center;font-size:11px;font-weight:500;color:var(--txm);background:var(--off);border-right:1px solid var(--border);transition:all .2s}
+.mstab:last-child{border:none}
+.mstab.active{background:var(--teal);color:#fff}
+.mstab.done{background:var(--teal3);color:var(--teal2)}
+.doc-scroll{background:#fafbfc;border:1px solid var(--border);border-radius:9px;padding:13px;max-height:145px;overflow-y:auto;font-size:12px;line-height:1.75;color:var(--txm);margin-bottom:10px}
+.doc-scroll::-webkit-scrollbar{width:3px}
+.doc-scroll::-webkit-scrollbar-thumb{background:var(--border)}
+.ck{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.ck:last-of-type{border:none}
+.ck input[type=checkbox]{margin-top:2px;accent-color:var(--teal);width:14px;height:14px;flex-shrink:0;cursor:pointer}
+.ck-tx{font-size:12.5px;line-height:1.5;color:var(--tx)}
+.ck-tx small{display:block;font-size:10.5px;color:var(--txm);margin-top:1px}
+.sig-lbl{font-size:12px;font-weight:600;color:var(--tx);margin:12px 0 6px;display:block}
+.sig-wrap{position:relative;border:2px solid var(--border);border-radius:9px;background:#fff;cursor:crosshair;overflow:hidden;transition:border-color .2s}
+.sig-wrap:hover,.sig-wrap.drawing{border-color:var(--teal)}
+.sig-wrap.signed{border-color:var(--green);background:#f0fdf4}
+canvas.sigcv{display:block;width:100%;height:85px;touch-action:none}
+.sig-ph{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Lora',serif;font-size:19px;color:var(--txl);pointer-events:none;transition:opacity .2s}
+.sig-wrap.signed .sig-ph,.sig-wrap.drawing .sig-ph{opacity:0}
+.sig-clr{position:absolute;bottom:5px;right:7px;font-size:10px;color:var(--txl);cursor:pointer;background:rgba(255,255,255,.9);border:none;font-family:'Sora',sans-serif;padding:1px 5px;border-radius:3px;z-index:2}
+.sig-meta{font-size:10px;color:var(--txl);margin-top:4px}
+.modal-cta{width:100%;padding:12px;background:var(--teal);color:#fff;border:none;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;margin-top:14px;font-family:'Sora',sans-serif;transition:all .15s}
+.modal-cta:hover{background:var(--teal2)}
+.modal-cta:disabled{background:var(--border);color:var(--txl);cursor:not-allowed}
+
+/* api status */
+.api-badge{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;padding:2px 7px;border-radius:20px;font-weight:600;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.api-badge.loading{background:#fef9c3;color:#92400e;border-color:#fde68a}
+.api-badge.err{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+</style>
+</head>
+<body>
+
+<!-- ══ PATIENT HEADER ══ -->
+<header class="hdr" role="banner">
+  <a class="logo" href="/" aria-label="MedAssist Home">
+    <div class="logo-dot" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+    </div>
+    <h1 class="logo-name">MedAssist</h1>
+    <span class="logo-badge" aria-label="Available 24 hours 7 days a week">24/7</span>
+  </a>
+  <nav class="hdr-tabs" role="navigation" aria-label="Patient navigation">
+    <button class="htab active" id="tab-chat" onclick="showPatientTab('chat',this)" aria-label="Patient Chat">Patient Chat</button>
+  </nav>
+  <div class="hdr-right">
+    <div class="enc-pill" aria-label="HIPAA compliant, AES-256 encryption, TLS 1.3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="11" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      HIPAA · AES-256 · TLS 1.3
+    </div>
+    <button class="staff-btn" onclick="doHandoff('NORMAL')" aria-label="Transfer to live staff member">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Speak to Staff</span>
+    </button>
+  </div>
+</header>
+
+<!-- ══ ADMINISTRATOR HEADER ══ -->
+<div class="hdr-admin" role="navigation" aria-label="Administrator navigation">
+  <div class="admin-label">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>Administrator</span>
+  </div>
+  <div class="admin-divider" aria-hidden="true"></div>
+  <nav class="hdr-admin-tabs" aria-label="Admin sections">
+    <button class="atab" id="atab-prov" onclick="showAdminTab('prov',this)" aria-label="Provider Rules">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;margin-right:4px;vertical-align:middle" aria-hidden="true"><circle cx="12" cy="12" r="3"/><line x1="2" x2="4" y1="12" y2="12"/><line x1="20" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="4"/><line x1="12" x2="12" y1="20" y2="22"/></svg>
+      Provider Rules
+    </button>
+    <button class="atab" id="atab-baa" onclick="showAdminTab('baa',this)" aria-label="BAA and MFA Compliance">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;margin-right:4px;vertical-align:middle" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M9 10h6M9 14h4"/></svg>
+      BAA &amp; MFA
+    </button>
+  </nav>
+  <div class="admin-right-pill" aria-label="Staff access only">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="11" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    Staff Access Only
+  </div>
+</div>
+
+<main class="main" role="main">
+<!-- LEFT NAV -->
+<nav class="nav" role="navigation" aria-label="Patient services navigation">
+  <div class="nav-sec">Patient Services</div>
+  <div class="nav-item active" id="nav-schedule" onclick="navAction('schedule',this)" role="button" aria-label="Schedule Visit">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+    <span class="nav-lbl">Schedule Visit</span>
+  </div>
+  <div class="nav-item" onclick="openConsent();setNavActive(this)" role="button" aria-label="Sign Consent Forms">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span class="nav-lbl">Consent Forms</span>
+    <span class="nbadge" id="nb-consent" aria-label="3 pending">3</span>
+  </div>
+  <div class="nav-item" onclick="navAction('insurance',this)" role="button" aria-label="Check Insurance and Cost">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span class="nav-lbl">Insurance &amp; Cost</span>
+  </div>
+  <div class="nav-item" onclick="navAction('bill',this)" role="button" aria-label="Pay Bill">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+    <span class="nav-lbl">Pay Bill</span>
+    <span class="nbadge am" id="nb-bill" aria-label="85 dollars outstanding">$85</span>
+  </div>
+  <div class="nav-item" onclick="navAction('ocr',this)" role="button" aria-label="Upload ID and Insurance Card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+    <span class="nav-lbl">Upload ID / Card</span>
+  </div>
+  <div class="nav-item" onclick="navAction('form',this)" role="button" aria-label="Pre-Visit Form">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="9" x2="15" y1="13" y2="13"/><line x1="9" x2="12" y1="17" y2="17"/></svg>
+    <span class="nav-lbl">Pre-Visit Form</span>
+  </div>
+  <div class="nav-item" onclick="navAction('pa',this)" role="button" aria-label="PA Status - Prior Authorization">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+    <span class="nav-lbl">PA Status</span>
+  </div>
+  <!-- Administrator nav section — always visible, distinct purple accent -->
+  <div class="nav-sec admin-sec">Administrator</div>
+  <div class="nav-item admin-nav" id="nav-prov" onclick="showAdminTab('prov',null);setNavAdminActive(this)" role="button" aria-label="Provider Rules">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 1.41 1.41"/><path d="M4.93 4.93a10 10 0 0 0-1.41 1.41"/><path d="M4.93 19.07a10 10 0 0 0 1.41 1.41"/><path d="M19.07 19.07a10 10 0 0 1-1.41 1.41"/><line x1="2" x2="4" y1="12" y2="12"/><line x1="20" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="4"/><line x1="12" x2="12" y1="20" y2="22"/></svg>
+    <span class="nav-lbl">Provider Rules</span>
+  </div>
+  <div class="nav-item admin-nav" id="nav-baa" onclick="showAdminTab('baa',null);setNavAdminActive(this)" role="button" aria-label="BAA and MFA Compliance">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M9 10h6M9 14h4"/></svg>
+    <span class="nav-lbl">BAA &amp; MFA</span>
+  </div>
+  <div class="nav-item" onclick="doHandoff('NORMAL');setNavActive(this)" role="button" aria-label="Human Handoff to Staff">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    <span class="nav-lbl">Human Handoff</span>
+  </div>
+  <div class="nav-foot">
+    <div class="pt-pill" role="status" aria-label="Practice information">
+      <div class="pt-av" aria-hidden="true">🏥</div>
+      <div><div class="pt-name" id="navPatientName">Guest Patient</div><div class="pt-id">Sunrise Family Medical</div></div>
+      <div class="online-dot" aria-label="Online"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="content">
+
+<!-- ═══ CHAT PANEL ═══ -->
+<div class="panel active" id="panel-chat">
+  <div class="chat-layout">
+    <div class="chat-main">
+      <div class="msgs" id="msgs">
+        <div class="day-sep" id="daySep"></div>
+
+        <!-- Bot welcome — conversational opener -->
+        <div class="mrow bot" id="welcomeMsg">
+          <div class="mav bot" aria-hidden="true">🩺</div>
+          <div class="mbody">
+            <div class="bubble">Hi there! 👋 Welcome to <strong>Sunrise Family Medical</strong>.<br><br>I'm here to help you schedule an appointment, check your insurance, or answer any questions — all in just a few minutes.<br><br>To get started, could I get your <strong>first and last name</strong>?</div>
+            <div class="mtime" id="welcomeTime"></div>
+          </div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div style="display:none;gap:8px;align-items:center" id="typing">
+          <div class="mav bot" style="width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),#0077b6);display:flex;align-items:center;justify-content:center;font-size:11px" aria-hidden="true">🩺</div>
+          <div class="typdots" role="status" aria-label="Bot is typing"><span></span><span></span><span></span></div>
+        </div>
+      </div><!-- /msgs -->
+
+      <!-- Input bar -->
+      <div class="inp-bar">
+        <div class="inp-row">
+          <textarea class="chat-inp" id="chatInp" rows="1" placeholder="Type a message — scheduling, insurance, forms, billing…" onkeydown="onKey(event)" oninput="autoResize(this)"></textarea>
+          <div style="display:flex;gap:5px;align-items:center">
+            <button class="ic-btn" title="Attach file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+            <button class="ic-btn" title="Voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
+            <button class="snd" onclick="sendMsg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+          </div>
+        </div>
+        <div class="inp-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="11" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          End-to-end encrypted · TLS 1.3 · AES-256 at rest · HIPAA BAA signed · Audit logged
+        </div>
+      </div>
+    </div><!-- /chat-main -->
+
+    <!-- Right Sidebar -->
+    <div class="rside">
+      <div class="rsec">
+        <div class="rtitle">Practice</div>
+        <div class="ptblock">
+          <div class="ptbig" style="background:linear-gradient(135deg,var(--teal2),#0077b6)">🏥</div>
+          <div><div class="ptbigname">Sunrise Family Medical</div><div class="ptbigdob">Primary Care · Telehealth · Pediatrics</div></div>
+        </div>
+        <div class="mrow2"><span class="mk">Phone</span><span class="mv">(555) 200-4400</span></div>
+        <div class="mrow2"><span class="mk">Email</span><span class="mv">info@sunrisefamilymed.com</span></div>
+        <div class="mrow2"><span class="mk">Hours</span><span class="mv g">24/7 Online</span></div>
+        <div class="mrow2"><span class="mk">Address</span><span class="mv">412 Maple St, San Jose CA</span></div>
+      </div>
+      <div class="rsec">
+        <div class="rtitle">Session Progress</div>
+        <div class="psteps">
+          <div class="pstep"><div class="pdot ac" id="pd-name"></div><span class="plbl ac" id="pl-name">Collect patient name</span></div>
+          <div class="pstep"><div class="pdot pe" id="pd-reason"></div><span class="plbl pe" id="pl-reason">Identify reason for visit</span></div>
+          <div class="pstep"><div class="pdot pe" id="pd-type"></div><span class="plbl pe" id="pl-type">New or returning patient</span></div>
+          <div class="pstep"><div class="pdot pe" id="pd-slot"></div><span class="plbl pe" id="pl-slot">Select appointment slot</span></div>
+          <div class="pstep"><div class="pdot pe" id="pd-booked"></div><span class="plbl pe" id="pl-booked">Appointment confirmed</span></div>
+          <div class="pstep"><div class="pdot pe" id="pd-consent"></div><span class="plbl pe" id="pl-consent">Consent forms signed</span></div>
+          <div class="pstep"><div class="pdot pe" id="pd-ocr"></div><span class="plbl pe" id="pl-ocr">ID / Card OCR upload</span></div>
+        </div>
+      </div>
+      <div class="rsec">
+        <div class="rtitle">Channels Available</div>
+        <div class="ch-tags">
+          <span class="ch-tag live">🌐 Website ✓</span>
+          <span class="ch-tag">📱 WhatsApp</span>
+          <span class="ch-tag">💬 SMS</span>
+          <span class="ch-tag">📧 Email</span>
+        </div>
+      </div>
+      <div class="rsec">
+        <div class="rtitle">Compliance</div>
+        <div class="cbrow"><span style="color:var(--txm);font-size:11.5px">HIPAA BAA</span><span class="cbadge ok">Signed</span></div>
+        <div class="cbrow"><span style="color:var(--txm);font-size:11.5px">Encryption</span><span class="cbadge blue">AES-256</span></div>
+        <div class="cbrow"><span style="color:var(--txm);font-size:11.5px">Transport</span><span class="cbadge blue">TLS 1.3</span></div>
+        <div class="cbrow"><span style="color:var(--txm);font-size:11.5px">Audit Log</span><span class="cbadge ok">Active</span></div>
+        <div class="cbrow"><span style="color:var(--txm);font-size:11.5px">Staff MFA</span><span class="cbadge ok">TOTP Enabled</span></div>
+        <div class="cbrow"><span style="color:var(--txm);font-size:11.5px">Consent Forms</span><span class="cbadge warn" id="consentBadge">Pending</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /panel-chat -->
+
+<!-- ═══ PROVIDER RULES PANEL ═══ -->
+<div class="panel" id="panel-prov">
+  <div class="adm-layout">
+    <div class="adm-top">
+      <div><div class="adm-ttl">Provider Scheduling Rules</div><div class="adm-sub">Buffer times, blocked slots &amp; preferences — chatbot reads these in real time from <code>/api/providers</code></div></div>
+      <button class="savebtn" onclick="saveProvRules(this)">Save All Changes</button>
+    </div>
+    <div class="adm-body">
+      <div class="ac">
+        <div class="ach"><div><div class="act">Providers</div><div class="acs">Select Edit to configure rules — chatbot fetches these on every scheduling request</div></div></div>
+        <div class="acb">
+          <div class="prow">
+            <div class="pav" style="background:linear-gradient(135deg,var(--teal2),#0077b6)">A</div>
+            <div><div class="pnm">Dr. Anita Patel, MD</div><div class="psp">Primary Care · Internal Medicine · NPI: 1234567890</div></div>
+            <div class="ptags"><span class="ptag buf">15min buffer</span><span class="ptag blk">Fri blocked</span><span class="ptag tel">Tele: Wed/Thu PM</span></div>
+            <button class="edbtn" onclick="loadProv('patel',this)">Edit</button>
+          </div>
+          <div class="prow">
+            <div class="pav" style="background:linear-gradient(135deg,#1e40af,#3b82f6)">R</div>
+            <div><div class="pnm">Dr. James Rivera, DO</div><div class="psp">Family Medicine · NPI: 2345678901</div></div>
+            <div class="ptags"><span class="ptag buf">10min buffer</span><span class="ptag tel">Tele: Mon/Wed AM</span></div>
+            <button class="edbtn" onclick="loadProv('rivera',this)">Edit</button>
+          </div>
+          <div class="prow">
+            <div class="pav" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">K</div>
+            <div><div class="pnm">Dr. Sara Kim, MD</div><div class="psp">Pediatrics · NPI: 3456789012</div></div>
+            <div class="ptags"><span class="ptag buf">20min buffer</span><span class="ptag blk">Tue AM blocked</span></div>
+            <button class="edbtn" onclick="loadProv('kim',this)">Edit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ac" id="provEdit" style="display:none">
+        <div class="ach">
+          <div><div class="act" id="provEditTitle">Provider Rules</div><div class="acs">Served from <code>/api/providers</code> — chatbot reads this on every scheduling request</div></div>
+          <span style="font-size:10px;background:var(--teal3);color:var(--teal2);padding:2px 9px;border-radius:20px;font-weight:600">● Live · API reads this</span>
+        </div>
+        <div class="acb">
+          <div class="slbl">Visit Durations</div>
+          <div class="frow"><span class="flbl">New Patient Visit</span><div class="fctl"><input class="finp" id="fn" type="number" value="60"><span class="funit">minutes</span></div></div>
+          <div class="frow"><span class="flbl">Follow-up Visit</span><div class="fctl"><input class="finp" id="ff" type="number" value="30"><span class="funit">minutes</span></div></div>
+          <div class="frow"><span class="flbl">Telehealth Visit</span><div class="fctl"><input class="finp" id="ft" type="number" value="30"><span class="funit">minutes</span></div></div>
+          <div style="height:1px;background:var(--border);margin:11px 0"></div>
+          <div class="slbl">Buffer Times</div>
+          <div class="frow"><span class="flbl">After telehealth</span><div class="fctl"><input class="finp" id="fbt" type="number" value="15"><span class="funit">min</span></div></div>
+          <div class="frow"><span class="flbl">After in-person</span><div class="fctl"><input class="finp" id="fbp" type="number" value="5"><span class="funit">min</span></div></div>
+          <div class="frow"><span class="flbl">After procedure</span><div class="fctl"><input class="finp" id="fbpr" type="number" value="30"><span class="funit">min</span></div></div>
+          <div style="height:1px;background:var(--border);margin:11px 0"></div>
+          <div class="slbl">Visit Type Preferences</div>
+          <div class="togrow"><div><div class="toglbl">Telehealth available</div><div class="togsub">Show telehealth slots to patients</div></div><label class="tog"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+          <div class="togrow"><div><div class="toglbl">Enforce 60-min for new patients</div><div class="togsub">Chatbot only offers 60-min for new patient visits</div></div><label class="tog"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+          <div class="togrow"><div><div class="toglbl">Auto-send pre-visit form on booking</div><div class="togsub">Email + SMS dispatched immediately after confirmation</div></div><label class="tog"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+          <div class="togrow"><div><div class="toglbl">Require consent before booking finalizes</div><div class="togsub">Chatbot prompts signature flow at confirmation step</div></div><label class="tog"><input type="checkbox" checked><div class="tog-track"></div><div class="tog-thumb"></div></label></div>
+          <div style="height:1px;background:var(--border);margin:11px 0"></div>
+          <div class="slbl">Blocked Slots</div>
+          <div id="blkList">
+            <div class="blkrow"><span class="blkday">Every Friday</span><span class="blktime">All day</span><span class="blkrsn">Procedure Day</span></div>
+            <div class="blkrow"><span class="blkday">Monday</span><span class="blktime">12:00 – 2:00 PM</span><span class="blkrsn">Admin / Charts</span></div>
+            <div class="blkrow"><span class="blkday">Wednesday</span><span class="blktime">8:00 – 9:00 AM</span><span class="blkrsn">Staff Meeting</span></div>
+          </div>
+          <button class="addblk" onclick="addBlkRow()">+ Add Blocked Slot</button>
+          <div style="height:1px;background:var(--border);margin:11px 0"></div>
+          <div class="slbl">Reminder Schedule</div>
+          <div class="frow"><span class="flbl">First reminder (email)</span><div class="fctl"><input class="finp" id="fr1" type="number" value="48"><span class="funit">hrs before</span></div></div>
+          <div class="frow"><span class="flbl">Second reminder (SMS)</span><div class="fctl"><input class="finp" id="fr2" type="number" value="24"><span class="funit">hrs before</span></div></div>
+        </div>
+      </div>
+
+      <div class="ac">
+        <div class="ach"><div><div class="act">Multi-Channel Configuration</div><div class="acs">Website is live · WhatsApp/SMS/Email ready to activate</div></div></div>
+        <div class="acb">
+          <div class="chgrid">
+            <div class="chcard live"><div class="chic">🌐</div><div class="chname">Practice Website</div><div class="chst on">● Live · Active now</div></div>
+            <div class="chcard"><div class="chic">📱</div><div class="chname">WhatsApp</div><div class="chst soon">⏳ Needs WhatsApp Business API</div></div>
+            <div class="chcard"><div class="chic">💬</div><div class="chname">SMS (Twilio)</div><div class="chst soon">⏳ Add TWILIO_AUTH_TOKEN to .env</div></div>
+            <div class="chcard"><div class="chic">📧</div><div class="chname">Email Bot</div><div class="chst soon">⏳ Add SENDGRID_API_KEY to .env</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BAA & COMPLIANCE PANEL ═══ -->
+<div class="panel" id="panel-baa">
+  <div class="adm-layout">
+    <div class="adm-top">
+      <div><div class="adm-ttl">BAA &amp; Compliance</div><div class="adm-sub">Business Associate Agreement, HIPAA safeguards, MFA configuration, consent audit</div></div>
+      <button class="dl-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download BAA PDF</button>
+    </div>
+    <div class="adm-body">
+      <div class="baa-hero">
+        <div class="baa-htl">Business Associate Agreement</div>
+        <div class="baa-sub">A signed BAA governs all processing and protection of PHI between Sunrise Family Medical and MedAssist Inc., per HIPAA 45 CFR §164.308. All API endpoints enforce HIPAA safeguards.</div>
+        <div class="baa-chips">
+          <span class="baa-chip signed">✓ BAA Signed</span>
+          <span class="baa-chip">Effective: Jan 1, 2026</span>
+          <span class="baa-chip">Renewal: Jan 1, 2027</span>
+          <span class="baa-chip">Vendor: MedAssist Inc.</span>
+        </div>
+      </div>
+      <div class="ac">
+        <div class="ach"><div><div class="act">BAA Key Clauses</div></div></div>
+        <div class="acb">
+          <div class="baa-cl"><div class="baa-ct">§1 — Permitted Uses of PHI</div><div class="baa-cx">MedAssist may use PHI solely to provide scheduling, intake, and patient engagement services. No other use without explicit written authorization.</div></div>
+          <div class="baa-cl"><div class="baa-ct">§2 — Safeguards (HIPAA §164.312)</div><div class="baa-cx">PHI encrypted at rest (AES-256) and in transit (TLS 1.3). RBAC access control, MFA enforced for all staff. Audit logs retained 7 years, SHA-256 tamper detection.</div></div>
+          <div class="baa-cl"><div class="baa-ct">§3 — Breach Notification (§164.410)</div><div class="baa-cx">MedAssist will notify Sunrise Family Medical of any PHI breach within 60 days of discovery, including scope, affected individuals, and remediation steps.</div></div>
+          <div class="baa-cl"><div class="baa-ct">§4 — Subcontractors</div><div class="baa-cx">Any subcontractor receiving PHI must execute an equivalent BAA before data access.</div></div>
+          <div class="baa-cl"><div class="baa-ct">§5 — Termination &amp; Return of PHI</div><div class="baa-cx">On termination, MedAssist returns or destroys all PHI within 30 days. Where infeasible, PHI remains protected indefinitely under this agreement.</div></div>
+          <div class="baa-sigs">
+            <div class="baa-sig"><div class="baa-slbl">Covered Entity</div><div class="baa-sname">Dr. Michael Chen</div><div class="baa-smeta">Sunrise Family Medical<br>Signed: Jan 1, 2026</div></div>
+            <div class="baa-sig"><div class="baa-slbl">Business Associate</div><div class="baa-sname">MedAssist Inc.</div><div class="baa-smeta">Authorized Representative<br>Signed: Jan 1, 2026</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ac">
+        <div class="ach"><div><div class="act">MFA — Staff Dashboard Authentication</div><div class="acs">Required for all staff accessing patient data · Configured via JWT_SECRET in .env</div></div></div>
+        <div class="acb">
+          <div class="mfa-box">
+            <div class="mfa-ttl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="11" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Multi-Factor Authentication (TOTP)</div>
+            <div class="mfa-steps">
+              <div class="mfa-step"><div class="mfa-n">1</div><span class="mfa-tx">Staff enters username + password</span></div>
+              <div class="mfa-step"><div class="mfa-n">2</div><span class="mfa-tx">System prompts for 6-digit TOTP code</span></div>
+              <div class="mfa-step"><div class="mfa-n">3</div><span class="mfa-tx">Staff opens Google Authenticator / Authy</span></div>
+              <div class="mfa-step"><div class="mfa-n">4</div><span class="mfa-tx">Enters rotating 6-digit code (30-sec window)</span></div>
+              <div class="mfa-step"><div class="mfa-n">5</div><span class="mfa-tx">JWT issued · 15-min SESSION_TIMEOUT_MINUTES enforced</span></div>
+            </div>
+            <div class="totp-box">
+              <div class="totp-lbl">Live Authenticator Code Preview</div>
+              <div class="totp-code" id="totpCode">482 916</div>
+              <div class="totp-lbl">Expires in <span id="totpTimer">28</span>s · Refreshes automatically</div>
+              <div class="totp-bar"><div class="totp-fill"></div></div>
+            </div>
+          </div>
+          <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="cbrow"><span style="color:var(--txm);font-size:11.5px">MFA Enforcement</span><span class="cbadge ok">All Staff</span></div>
+            <div class="cbrow"><span style="color:var(--txm);font-size:11.5px">Session Timeout</span><span class="cbadge ok">15 min</span></div>
+            <div class="cbrow"><span style="color:var(--txm);font-size:11.5px">SAML 2.0 SSO</span><span class="cbadge ok">Configured</span></div>
+            <div class="cbrow"><span style="color:var(--txm);font-size:11.5px">Failed attempts</span><span class="cbadge ok">Lockout at 5</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ac">
+        <div class="ach"><div><div class="act">HIPAA Technical Safeguards</div></div></div>
+        <div class="acb">
+          <div class="cgrid">
+            <div class="cc"><div class="cc-ic">🔐</div><div class="cc-t">Access Control §164.312(a)</div><div class="cc-v">RBAC · 8 roles · JWT 60-min TTL · SAML 2.0</div><div class="cc-b">Active</div></div>
+            <div class="cc"><div class="cc-ic">📋</div><div class="cc-t">Audit Log §164.312(b)</div><div class="cc-v">Immutable · SHA-256 · 7-yr retention · SIEM</div><div class="cc-b">Active</div></div>
+            <div class="cc"><div class="cc-ic">🔒</div><div class="cc-t">Encryption §164.312(e)</div><div class="cc-v">AES-256 at rest · TLS 1.3 in transit</div><div class="cc-b">Active</div></div>
+            <div class="cc"><div class="cc-ic">🛡️</div><div class="cc-t">MFA §164.312(d)</div><div class="cc-v">TOTP · All staff · SAML 2.0 SSO</div><div class="cc-b">Active</div></div>
+            <div class="cc"><div class="cc-ic">⏱️</div><div class="cc-t">Session Timeout</div><div class="cc-v">15-min inactivity · All portals enforced</div><div class="cc-b">Active</div></div>
+            <div class="cc"><div class="cc-ic">📄</div><div class="cc-t">Minimum Necessary</div><div class="cc-v">Role-gated endpoints · PHI masked in logs</div><div class="cc-b">Active</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ac" style="margin-bottom:24px">
+        <div class="ach"><div><div class="act">Patient Consent Audit</div><div class="acs">E-signature metrics · Stored via POST /api/consent · AES-256 encrypted</div></div></div>
+        <div class="acb">
+          <div class="row" style="padding:7px 0"><span class="rl">HIPAA Privacy Notices signed</span><span class="rv g">247</span></div>
+          <div class="row" style="padding:7px 0"><span class="rl">Financial responsibility forms signed</span><span class="rv g">241</span></div>
+          <div class="row" style="padding:7px 0"><span class="rl">Telehealth consents collected</span><span class="rv g">89</span></div>
+          <div class="row" style="padding:7px 0"><span class="rl">Consent forms pending (patients)</span><span class="rv a">6</span></div>
+          <div class="row" style="padding:7px 0"><span class="rl">Avg e-signature completion time</span><span class="rv">2 min 18 sec</span></div>
+          <div class="row" style="padding:7px 0"><span class="rl">Record retention policy</span><span class="rv">10 years (PHI regulation)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</main><!-- /main -->
+
+<!-- Mobile Tab Bar (visible < 768px) -->
+<nav class="panel-tabs" role="navigation" aria-label="Mobile navigation">
+  <div class="ptab active" id="ptab-chat" onclick="showPatientTab('chat',$('tab-chat'));mobilePtab(this)" aria-label="Chat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Chat
+  </div>
+  <div class="ptab" id="ptab-prov" onclick="showAdminTab('prov',null);mobilePtab(this)" aria-label="Provider Rules">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><line x1="2" x2="4" y1="12" y2="12"/><line x1="20" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="4"/><line x1="12" x2="12" y1="20" y2="22"/></svg>
+    Rules
+  </div>
+  <div class="ptab" id="ptab-baa" onclick="showAdminTab('baa',null);mobilePtab(this)" aria-label="BAA and MFA">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M9 10h6M9 14h4"/></svg>
+    BAA
+  </div>
+  <div class="ptab" id="ptab-consent" onclick="openConsent()" aria-label="Consent Forms">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Consent
+  </div>
+  <div class="ptab" id="ptab-handoff" onclick="doHandoff('NORMAL')" aria-label="Transfer to staff">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+    Handoff
+  </div>
+</nav>
+
+<!-- ═══ CONSENT MODAL ═══ -->
+<div class="modal-bg" id="modalBg" onclick="bgClick(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-hd">
+      <div>
+        <div class="modal-ttl">Consent &amp; Disclosure Forms</div>
+        <div class="modal-sub">3 required forms · Draw your signature in each pad · Securely stored & HIPAA encrypted</div>
+      </div>
+      <button class="modal-close" onclick="closeConsent()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="modal-bd">
+      <div class="modal-prog">
+        <div class="mstab active" id="mtab1">1. HIPAA Notice</div>
+        <div class="mstab" id="mtab2">2. Financial Form</div>
+        <div class="mstab" id="mtab3">3. Telehealth Consent</div>
+      </div>
+
+      <!-- Step 1: HIPAA -->
+      <div id="mstep1">
+        <div style="font-size:13.5px;font-weight:600;color:var(--tx);margin-bottom:5px">HIPAA Notice of Privacy Practices</div>
+        <div class="doc-scroll"><strong>Sunrise Family Medical · Notice of Privacy Practices</strong><br><br>This notice describes how medical information about you may be used and disclosed and how you can get access to this information.<br><br><strong>Your Rights:</strong> You have the right to get a copy of your medical record, request corrections, request confidential communications, limit what we share, get a list of those with whom we've shared your information, and file a complaint.<br><br><strong>Our Uses and Disclosures:</strong> We use and share your information to treat you, run our organization, bill for services, assist with public health, do research, comply with the law, and respond to legal actions.<br><br><strong>Our Responsibilities:</strong> We are required by law to maintain the privacy and security of your PHI and will notify you promptly if a breach occurs.<br><br>Effective: January 1, 2026 · Sunrise Family Medical Group</div>
+        <div class="ck"><input type="checkbox" id="ck1" onchange="chkChange(1)"><div class="ck-tx">I acknowledge receipt of the Notice of Privacy Practices and consent to use of my health information as described.<small>Required · HIPAA 45 CFR §164.520</small></div></div>
+        <span class="sig-lbl">Draw Your Signature Below</span>
+        <div class="sig-wrap" id="sw1"><canvas class="sigcv" id="sc1" height="85"></canvas><div class="sig-ph" id="sph1">✍ Sign here</div><button class="sig-clr" onclick="clrSig(event,1)">Clear</button></div>
+        <div class="sig-meta">Signing as Maria Santos · IP: 192.168.1.42 · Timestamp: <span id="ts1"></span></div>
+        <button class="modal-cta" id="cta1" disabled onclick="nextStep(2)">Continue to Financial Form →</button>
+      </div>
+
+      <!-- Step 2: Financial -->
+      <div id="mstep2" style="display:none">
+        <div style="font-size:13.5px;font-weight:600;color:var(--tx);margin-bottom:5px">Financial Responsibility Agreement</div>
+        <div class="doc-scroll"><strong>Patient Financial Responsibility</strong><br><br>I understand and agree that I am responsible for all charges for services rendered, including co-pays, deductibles, coinsurance, and non-covered services.<br><br><strong>Insurance Authorization:</strong> I authorize Sunrise Family Medical to release information necessary to process claims and accept assignment of benefits payable for services rendered.<br><br><strong>Payment Policy:</strong> Co-pays and known patient responsibilities are due at the time of service. Balances not paid within 30 days may be subject to collections.<br><br><strong>Cancellation Policy:</strong> Appointments canceled with less than 24 hours' notice may incur a $25 no-show fee. Waived once per calendar year.</div>
+        <div class="ck"><input type="checkbox" id="ck2" onchange="chkChange(2)"><div class="ck-tx">I understand and agree to the financial responsibility policy as outlined above.<small>Required prior to service</small></div></div>
+        <span class="sig-lbl">Draw Your Signature Below</span>
+        <div class="sig-wrap" id="sw2"><canvas class="sigcv" id="sc2" height="85"></canvas><div class="sig-ph" id="sph2">✍ Sign here</div><button class="sig-clr" onclick="clrSig(event,2)">Clear</button></div>
+        <button class="modal-cta" id="cta2" disabled onclick="nextStep(3)">Continue to Telehealth Consent →</button>
+      </div>
+
+      <!-- Step 3: Telehealth -->
+      <div id="mstep3" style="display:none">
+        <div style="font-size:13.5px;font-weight:600;color:var(--tx);margin-bottom:5px">Telehealth Informed Consent</div>
+        <div class="doc-scroll"><strong>Informed Consent for Telemedicine Services</strong><br><br>I understand that telemedicine involves electronic communications enabling healthcare providers to share patient medical information to improve care.<br><br><strong>Limitations:</strong> Telemedicine may not be as complete as face-to-face services. If technical difficulties occur, my provider will follow up by phone.<br><br><strong>Privacy:</strong> Telemedicine visits are HIPAA-compliant and are never recorded without explicit consent. My information is only shared as described in the Privacy Notice.<br><br><strong>Voluntary:</strong> My participation is voluntary and I may withdraw at any time without affecting future care at Sunrise Family Medical.</div>
+        <div class="ck"><input type="checkbox" id="ck3a" onchange="chkChange(3)"><div class="ck-tx">I consent to receive telemedicine services and understand the limitations.<small>Required for telehealth visits</small></div></div>
+        <div class="ck"><input type="checkbox" id="ck3b" onchange="chkChange(3)"><div class="ck-tx">I confirm I am in a private location and understand sessions are not recorded.<small>Privacy acknowledgment</small></div></div>
+        <span class="sig-lbl">Draw Your Signature Below</span>
+        <div class="sig-wrap" id="sw3"><canvas class="sigcv" id="sc3" height="85"></canvas><div class="sig-ph" id="sph3">✍ Sign here</div><button class="sig-clr" onclick="clrSig(event,3)">Clear</button></div>
+        <button class="modal-cta" id="cta3" disabled onclick="submitConsent()">✓ Submit All 3 Signed Forms</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ── PATIENT SESSION STATE ──
+const SESSION = {
+  id: 'sess-' + Date.now(),
+  patientName: null, patientEmail: null, patientPhone: null,
+  visitType: null, visitMode: null, bookedSlot: null, bookedApptId: null,
+  step: 'COLLECT_NAME'
+};
+const PRACTICE = {
+  name:'Sunrise Family Medical', phone:'(555) 200-4400',
+  email:'info@sunrisefamilymed.com', address:'412 Maple St, San Jose, CA 95101',
+  hours:'Mon–Fri 8am–6pm · Urgent: 24/7 line'
+};
+
+// ── UTILITIES ──
+function $(id) { return document.getElementById(id); }
+function now() {
+  const d = new Date(), h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'PM' : 'AM';
+  return (h % 12 || 12) + ':' + String(m).padStart(2,'0') + ' ' + ap;
+}
+function esc(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function scrollMsgs() { const w = $('msgs'); if (w) w.scrollTop = w.scrollHeight; }
+function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 90) + 'px'; }
+function contactInfo() {
+  return `<div class="nb info" style="max-width:420px;margin-top:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div>Have questions? We're here to help!<br><strong>${PRACTICE.phone}</strong> &nbsp;·&nbsp; <strong>${PRACTICE.email}</strong><br><span style="font-size:11px;color:var(--txm)">${PRACTICE.hours}</span></div></div>`;
+}
+
+// ── TAB SWITCHING — two independent tab systems ──
+function showPatientTab(name, el) {
+  // Patient header tab
+  document.querySelectorAll('.htab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  else { const t = $('tab-' + name); if (t) t.classList.add('active'); }
+  // Admin header tabs — deactivate
+  document.querySelectorAll('.atab').forEach(t => t.classList.remove('active'));
+  // Panel
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const p = $('panel-' + name); if (p) p.classList.add('active');
+  // Sidebar — clear admin active
+  document.querySelectorAll('.nav-item.admin-nav').forEach(n => n.classList.remove('active'));
+  // Mobile tab bar
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  const pt = $('ptab-' + name); if (pt) pt.classList.add('active');
+}
+function showAdminTab(name, el) {
+  // Admin header tab
+  document.querySelectorAll('.atab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  else { const t = $('atab-' + name); if (t) t.classList.add('active'); }
+  // Patient header tabs — deactivate
+  document.querySelectorAll('.htab').forEach(t => t.classList.remove('active'));
+  // Panel
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const p = $('panel-' + name); if (p) p.classList.add('active');
+  // Mobile tab bar
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  const pt = $('ptab-' + name); if (pt) pt.classList.add('active');
+}
+// Legacy alias — internal calls use showTab
+function showTab(name, _el) {
+  if (name === 'chat') showPatientTab(name, null);
+  else showAdminTab(name, null);
+}
+function setNavActive(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+function setNavAdminActive(el) {
+  // Clear all nav items, then highlight admin one
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+function mobilePtab(el) {
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── STEP TRACKER ──
+function advanceStep(pd, label) {
+  const dot = $(pd); if (dot) dot.className = 'pdot dn';
+  const lbl = $(pd.replace('pd-','pl-')); if (lbl) { lbl.className = 'plbl dn'; if(label) lbl.textContent = label; }
+}
+function setActiveStep(pd, label) {
+  const dot = $(pd); if (dot) dot.className = 'pdot ac';
+  const lbl = $(pd.replace('pd-','pl-')); if (lbl) { lbl.className = 'plbl ac'; if(label) lbl.textContent = label; }
+}
+
+// ── NAV ACTIONS ──
+const NAV_MSGS = {
+  schedule:'I need to schedule an appointment', insurance:'Can you check my insurance and cost?',
+  bill:'I need to pay my outstanding bill',
+  form:'I need to complete my pre-visit health form', pa:'What is my PA status?'
+};
+function navAction(type, el) {
+  showTab('chat');
+  if (el) setNavActive(el);
+  // OCR is always injected directly — no message needed
+  if (type === 'ocr') { showOCRUpload(); return; }
+  if (NAV_MSGS[type]) { $('chatInp').value = NAV_MSGS[type]; sendMsg(); }
+}
+
+// ── MSG RENDERING ──
+function addUserMsg(text) {
+  const w = $('msgs'), ty = $('typing');
+  const init = SESSION.patientName ? SESSION.patientName[0].toUpperCase() : '?';
+  const d = document.createElement('div'); d.className = 'mrow user';
+  d.innerHTML = `<div class="mav user">${init}</div><div class="mbody"><div class="bubble">${esc(text)}</div><div class="mtime">${now()}</div></div>`;
+  w.insertBefore(d, ty); scrollMsgs();
+}
+function addBotMsg(html) {
+  const w = $('msgs'), ty = $('typing');
+  const d = document.createElement('div'); d.className = 'mrow bot';
+  d.innerHTML = `<div class="mav bot" aria-hidden="true">🩺</div><div class="mbody">${html}<div class="mtime">${now()}</div></div>`;
+  w.insertBefore(d, ty);
+}
+function addChips(items) {
+  const w = $('msgs'), ty = $('typing');
+  const d = document.createElement('div'); d.className = 'chips';
+  d.innerHTML = items.map((item,i)=>`<div class="chip" data-i="${i}">${item.label||item}</div>`).join('');
+  d.querySelectorAll('.chip').forEach((c,i) => {
+    c.addEventListener('click', () => {
+      d.querySelectorAll('.chip').forEach(x=>x.classList.add('picked'));
+      const item=items[i];
+      if (item.fn) item.fn(); else { $('chatInp').value = item.label||item; sendMsg(); }
+    });
+  });
+  w.insertBefore(d, ty); scrollMsgs();
+}
+function showTyping() { $('typing').style.display = 'flex'; scrollMsgs(); }
+function hideTyping() { $('typing').style.display = 'none'; }
+
+// ── SEND MESSAGE ──
+function onKey(e) { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } }
+function sendMsg() {
+  const inp = $('chatInp'), text = inp.value.trim();
+  if (!text) return;
+  addUserMsg(text); inp.value=''; inp.style.height='auto'; showTyping();
+  setTimeout(() => { hideTyping(); routeMessage(text); scrollMsgs(); }, 600+Math.random()*400);
+}
+
+// ── CONVERSATIONAL ROUTER ──
+function routeMessage(text) {
+  const t = text.toLowerCase().trim();
+  // Emergency override
+  if (t.includes('chest pain')||t.includes("can't breathe")||t.includes('emergency')||t.includes('severe pain')||t.includes('unconscious')) {
+    addBotMsg(`<div class="bubble">⚠️ <strong>This sounds urgent.</strong> I'm connecting you to a staff member right away — please don't wait.</div><div class="nb err" style="max-width:420px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div>If life-threatening, call <strong>911</strong> immediately. Urgent care: <strong>${PRACTICE.phone}</strong></div></div>`);
+    setTimeout(()=>doHandoff('EMERGENCY'), 400); return;
+  }
+  switch(SESSION.step) {
+    case 'COLLECT_NAME': {
+      const name = text.replace(/[^a-zA-Z\s'-]/g,'').trim();
+      if (name.length < 2) { addBotMsg(`<div class="bubble">I didn't quite catch that — could you tell me your <strong>full name</strong>? (e.g., "Jane Smith")</div>`); return; }
+      SESSION.patientName = name.split(' ').map(w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(' ');
+      const nv = $('navPatientName'); if(nv) nv.textContent = SESSION.patientName;
+      advanceStep('pd-name', 'Name collected ✓'); setActiveStep('pd-reason','Reason for visit');
+      SESSION.step = 'ASK_REASON';
+      addBotMsg(`<div class="bubble">Great to meet you, <strong>${SESSION.patientName}</strong>! 😊<br><br>What brings you in today?</div>`);
+      addChips([
+        { label:'📅 Schedule an appointment', fn:()=>{ SESSION.step='ASK_CONTACT'; askContact(); } },
+        { label:'🔍 Check insurance / cost',  fn:()=>{ SESSION.step='FREE_CHAT'; showInsuranceFlow(); } },
+        { label:'🧾 Pay my bill',              fn:()=>{ SESSION.step='FREE_CHAT'; showBillFlow(); } },
+        { label:'❓ Questions / something else', fn:()=>{ SESSION.step='FREE_CHAT'; addBotMsg(`<div class="bubble">Of course! What's on your mind, <strong>${SESSION.patientName}</strong>? I'm happy to help or connect you with our team directly.<br><br>${contactInfo()}</div>`); } }
+      ]);
+      break;
+    }
+    case 'ASK_CONTACT': {
+      const isEmail = /\S+@\S+\.\S+/.test(t);
+      const isPhone = /[\d\s\-().+]{7,}/.test(t);
+      if (!isEmail && !isPhone) { addBotMsg(`<div class="bubble">Could you share your <strong>email address or phone number</strong>? We'll send you a confirmation there. 📱</div>`); return; }
+      if (isEmail) SESSION.patientEmail = text.trim(); else SESSION.patientPhone = text.trim();
+      SESSION.step = 'ASK_VISIT_TYPE';
+      advanceStep('pd-reason','Reason: Schedule appointment ✓'); setActiveStep('pd-type','New or returning patient?');
+      addBotMsg(`<div class="bubble">Got it, we'll send your confirmation there ✓<br><br>Just a quick question — is this your <strong>first visit</strong> to Sunrise Family Medical, or are you a <strong>returning patient</strong>?</div>`);
+      addChips([
+        { label:'🆕 First visit (New Patient)', fn:()=>askVisitMode('new') },
+        { label:"🔄 I've been here before",    fn:()=>askVisitMode('fu') }
+      ]);
+      break;
+    }
+    case 'FREE_CHAT': default:
+      addBotMsg(localRespond(text)); break;
+  }
+}
+
+function askContact() {
+  setActiveStep('pd-reason','Reason: Scheduling');
+  addBotMsg(`<div class="bubble">Let's get you scheduled! 📅<br><br>What's your <strong>email address or mobile number</strong>? We'll send a confirmation and appointment reminders there.</div>`);
+}
+
+function askVisitMode(type) {
+  SESSION.visitType = type;
+  advanceStep('pd-type', type==='new' ? 'New patient ✓' : 'Returning patient ✓');
+  setActiveStep('pd-slot','Select appointment slot');
+  if (type==='new') {
+    addBotMsg(`<div class="bubble">Welcome! We're so glad to have you at Sunrise Family Medical. 🌟<br><br>New patient visits are <strong>60 minutes</strong> so we have plenty of time together. Would you prefer to come in person, or would a <strong>telehealth video call</strong> be more convenient?</div>`);
+  } else {
+    addBotMsg(`<div class="bubble">Welcome back, <strong>${SESSION.patientName}</strong>! Great to have you again. 😊<br><br>Would you like an <strong>in-person visit</strong> or is a <strong>telehealth video call</strong> more convenient this time?</div>`);
+  }
+  addChips([
+    { label:'🏥 In-person visit',         fn:()=>{ SESSION.visitMode='inperson';  showSlots(); } },
+    { label:'💻 Telehealth (video call)', fn:()=>{ SESSION.visitMode='telehealth'; showSlots(); } }
+  ]);
+}
+
+function showSlots() {
+  const isNew=SESSION.visitType==='new', isTele=SESSION.visitMode==='telehealth';
+  const dur = isNew ? 60 : 30;
+  const note = isTele ? 'Wed & Thu afternoons only · 15-min buffer applied' : '⛔ Fri blocked — Procedure Day · 15-min buffer applied';
+  const slotsHtml = isTele
+    ? `<div class="slot" onclick="pickSlot(this,'Wed 2:00 PM')"><span class="slot-t">Wed 2:00 PM</span><span class="slot-s">Telehealth</span></div><div class="slot sel" id="selSlot" onclick="pickSlot(this,'Wed 4:00 PM')"><span class="slot-t">Wed 4:00 PM</span><span class="slot-s">Telehealth</span></div><div class="slot" onclick="pickSlot(this,'Thu 3:00 PM')"><span class="slot-t">Thu 3:00 PM</span><span class="slot-s">Telehealth</span></div>`
+    : `<div class="slot" onclick="pickSlot(this,'Tue 9:00 AM')"><span class="slot-t">Tue 9:00 AM</span><span class="slot-s">In-person</span></div><div class="slot" onclick="pickSlot(this,'Tue 2:30 PM')"><span class="slot-t">Tue 2:30 PM</span><span class="slot-s">In-person</span></div><div class="slot sel" id="selSlot" onclick="pickSlot(this,'Thu 11:30 AM')"><span class="slot-t">Thu 11:30 AM</span><span class="slot-s">In-person</span></div><div class="slot" onclick="pickSlot(this,'Thu 3:00 PM')"><span class="slot-t">Thu 3:00 PM</span><span class="slot-s">In-person</span></div><div class="slot blk"><span class="slot-t">Fri — All Day</span><span class="slot-s">⛔ Blocked</span></div>`;
+  addBotMsg(
+    `<div class="bubble"><div class="ehr-badge">Live calendar — Dr. Patel · Epic FHIR R4</div>Here are Dr. Patel's available <strong>${dur}-minute ${isTele?'telehealth':'in-person'}</strong> slots — pick what works best for you:</div>` +
+    `<div class="card" style="max-width:415px"><div class="card-hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>Dr. Anita Patel, MD</div>` +
+    `<div class="card-bd"><div style="font-size:10.5px;color:var(--txl);margin-bottom:8px">${note}</div>` +
+    `<div class="sgrid">${slotsHtml}</div>` +
+    `<div style="margin-top:9px"><button id="slotBtn" onclick="confirmBooking(this)" style="width:100%;padding:10px;background:var(--teal);color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:Sora,sans-serif;transition:all .15s" onmouseover="if(!this.disabled)this.style.background='var(--teal2)'" onmouseout="if(!this.disabled)this.style.background='var(--teal)'">Confirm ${isTele?'Wed 4:00 PM':'Thu 11:30 AM'} →</button></div>` +
+    `</div></div>`
+  );
+}
+
+// ── SLOT PICKER ──
+let selectedSlot = 'Thu 11:30 AM';
+function pickSlot(el, label) {
+  if (el.classList.contains('blk')) return;
+  document.querySelectorAll('.slot:not(.blk)').forEach(s=>s.classList.remove('sel'));
+  el.classList.add('sel'); selectedSlot = label;
+  const btn = $('slotBtn'); if(btn&&!btn.disabled) btn.textContent='Confirm '+label+' →';
+}
+
+// ── VISIT TYPE PICKER (also called from inline chips) ──
+function pickVisitType(type, mode, chipEl) {
+  if (chipEl) chipEl.classList.add('picked');
+  SESSION.visitType=type; SESSION.visitMode=mode;
+  addUserMsg(type==='new'?'New Patient · In-person (60 min)':mode==='telehealth'?'Follow-up · Telehealth (30 min)':'Follow-up · In-person (30 min)');
+  showTyping();
+  setTimeout(()=>{ hideTyping(); showSlots(); scrollMsgs(); }, 600);
+}
+
+// ── CONFIRM BOOKING — warm conversational confirmation (Archana's request) ──
+function confirmBooking(btn) {
+  btn.textContent='⏳ Booking…'; btn.disabled=true;
+  btn.setAttribute('onmouseover',''); btn.setAttribute('onmouseout','');
+  setTimeout(()=>{
+    const apptId = 'APT-'+new Date().getFullYear()+String(Math.floor(Math.random()*9000+1000));
+    const name   = SESSION.patientName || 'there';
+    const slot   = selectedSlot || 'your selected time';
+    const isTele = SESSION.visitMode==='telehealth';
+    const isNew  = SESSION.visitType==='new';
+    btn.textContent='✓ Appointment Confirmed!'; btn.style.background='var(--green)';
+    SESSION.bookedSlot=slot; SESSION.bookedApptId=apptId; SESSION.step='BOOKED';
+    advanceStep('pd-slot','Slot selected ✓');
+    advanceStep('pd-booked','Appointment confirmed ✓');
+    setActiveStep('pd-consent','Consent forms — needed');
+    // Warm thank-you message
+    addBotMsg(
+      `<div class="bubble">🎉 <strong>You're all set, ${name}!</strong><br><br>` +
+      `We look forward to seeing you on <strong>${slot}</strong> with <strong>Dr. Anita Patel</strong> at ${PRACTICE.name}.<br><br>` +
+      `${isTele ? '💻 A secure video link will be sent 30 minutes before your visit.' : `🏥 We're at ${PRACTICE.address}.`}<br><br>` +
+      `📧 Confirmation sent to ${SESSION.patientEmail||'your email'} · 📱 Reminder coming to ${SESSION.patientPhone||'your phone'}</div>` +
+      `<div class="card" style="max-width:400px">` +
+        `<div class="card-hd ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Appointment Confirmed · ${apptId}</div>` +
+        `<div class="card-bd">` +
+          `<div class="row"><span class="rl">Date &amp; Time</span><span class="rv g">${slot}</span></div>` +
+          `<div class="row"><span class="rl">Provider</span><span class="rv">Dr. Anita Patel, MD</span></div>` +
+          `<div class="row"><span class="rl">Visit type</span><span class="rv">${isTele?'Telehealth · 30 min':isNew?'In-person · 60 min':'In-person · 30 min'}</span></div>` +
+          `<div class="row"><span class="rl">48-hr reminder</span><span class="rv">Email → ${SESSION.patientEmail||'your inbox'}</span></div>` +
+          `<div class="row"><span class="rl">24-hr reminder</span><span class="rv">SMS → ${SESSION.patientPhone||'your phone'}</span></div>` +
+        `</div>` +
+      `</div>` +
+      contactInfo()
+    );
+    // Proactively prompt consent
+    setTimeout(()=>{
+      addBotMsg(
+        `<div class="bubble">One last thing before your visit — we need your <strong>e-signatures on 3 short forms</strong>: a HIPAA privacy notice, a financial agreement, and a telehealth consent. Takes about 2 minutes. 📝</div>` +
+        `<div class="nb warn" style="max-width:420px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><strong onclick="openConsent()" style="cursor:pointer;text-decoration:underline;color:var(--amber)">Tap here to sign all 3 forms →</strong> (~2 minutes)</div></div>`
+      );
+      scrollMsgs();
+    }, 1500);
+    scrollMsgs();
+  }, 900);
+}
+
+
+// ── INSURANCE FLOW (from menu chip) ──
+function showInsuranceFlow() {
+  const name = SESSION.patientName || 'there';
+  addBotMsg(`<div class="bubble">Of course, ${name}! Let me check your coverage and estimate your out-of-pocket cost. Please select your insurance payer below:</div>`);
+  addChips([
+    { label:'UnitedHealthcare', fn:()=>chatSelectPayer('UHC') },
+    { label:'Aetna',            fn:()=>chatSelectPayer('Aetna') },
+    { label:'Blue Cross Blue Shield', fn:()=>chatSelectPayer('BCBS') },
+    { label:'Cigna',            fn:()=>chatSelectPayer('Cigna') },
+    { label:'Medicare',         fn:()=>chatSelectPayer('Medicare') },
+    { label:'Medicaid',         fn:()=>chatSelectPayer('Medicaid') }
+  ]);
+}
+
+function chatSelectPayer(payer) {
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    const d = PAYER_MOCK[payer];
+    const est = d.upfrontEstimate;
+    addBotMsg(
+      `<div class="bubble">Great — I've verified your <strong>${d.name}</strong> (${d.plan}) coverage. Everything looks active! Here's a summary:</div>` +
+      `<div class="card" style="max-width:400px"><div class="card-hd ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Coverage Verified · ${d.name}</div>` +
+      `<div class="card-bd">` +
+      `<div class="row"><span class="rl">Status</span><span class="rv g">● Active</span></div>` +
+      `<div class="row"><span class="rl">Plan</span><span class="rv">${d.plan}</span></div>` +
+      `<div class="row"><span class="rl">Deductible</span><span class="rv">$${d.deductibleIndividual}/yr · ${d.deductibleMet ? '<span class="rv g">Fully met ✓</span>' : '$' + d.deductibleRemaining + ' remaining'}</span></div>` +
+      `<div class="row"><span class="rl">Specialist co-pay</span><span class="rv">$${d.copaySpecialist}</span></div>` +
+      `<div class="row"><span class="rl">PA required</span><span class="rv a">${d.priorAuthRequired}</span></div>` +
+      `<div class="row" style="background:#f0fdf4;padding:7px 2px;border-radius:0 0 8px 8px"><span class="rl" style="font-weight:600;color:var(--tx)">Your estimated visit cost</span><span class="rv g" style="font-size:14px">$${est.estimatedTotal}</span></div>` +
+      `</div><div style="padding:0 13px 11px;font-size:11.5px;color:var(--txm)">${est.note}</div></div>` +
+      contactInfo()
+    );
+    addChips([
+      { label:'📅 Schedule a visit now', fn:()=>{ SESSION.step='ASK_CONTACT'; addBotMsg(`<div class="bubble">Sure! What's your <strong>email address or phone number</strong> so we can send you a confirmation?</div>`); } },
+      { label:'💬 Talk to someone',      fn:()=>doHandoff('NORMAL') }
+    ]);
+    scrollMsgs();
+  }, 900);
+}
+
+// ── BILL FLOW (from menu chip) ──
+function showBillFlow() {
+  const name = SESSION.patientName || 'there';
+  addBotMsg(
+    `<div class="bubble">No problem, ${name}! I found an outstanding balance on your account. You can pay securely right here:</div>` +
+    `<div class="pay-card" style="max-width:375px">` +
+      `<div class="pay-hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> Outstanding Balance</div>` +
+      `<div class="pay-amt">$85.00</div>` +
+      `<div class="pay-desc">Co-pay · Feb 28, 2026 · Dr. Patel · Office Visit &nbsp;·&nbsp; <span style="background:#fef9c3;color:#92400e;padding:1px 7px;border-radius:20px;font-size:10px;font-weight:600">Due Mar 28</span></div>` +
+      `<div class="pay-form" id="payForm">` +
+        `<div class="plabel">Card Number</div>` +
+        `<input class="pinput" id="cardNum" type="text" placeholder="4242 4242 4242 4242" maxlength="19" oninput="fmtCard(this)">` +
+        `<div class="pgrid2"><div><div class="plabel" style="margin-top:0">Expiry</div><input class="pinput" id="expiry" type="text" placeholder="MM / YY" maxlength="7"></div>` +
+        `<div><div class="plabel" style="margin-top:0">CVV</div><input class="pinput" id="cvv" type="text" placeholder="•••" maxlength="3"></div></div>` +
+        `<button class="pay-btn" onclick="processPayment(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>Pay $85.00 Securely</button>` +
+        `<div class="pci-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="9" height="9"><rect width="11" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> PCI-DSS Level 1 · Encrypted · Card never stored</div>` +
+      `</div>` +
+    `</div>`
+  );
+  scrollMsgs();
+}
+
+// ── LOCAL RESPOND — conversational fallback for FREE_CHAT ──
+function localRespond(text) {
+  const t = text.toLowerCase();
+  const name = SESSION.patientName ? `, ${SESSION.patientName}` : '';
+
+  if (t.includes('schedule')||t.includes('appointment')||t.includes('book')||t.includes('see doctor')||t.includes('visit')) {
+    SESSION.step = 'ASK_CONTACT';
+    setTimeout(()=>{
+      addBotMsg(`<div class="bubble">Happy to help with that${name}! 📅 What's your <strong>email address or phone number</strong> so we can send you a confirmation?</div>`);
+      scrollMsgs();
+    }, 200);
+    return null;
+  }
+  if (t.includes('insurance')||t.includes('coverage')||t.includes('eligibility')||t.includes('cost')||t.includes('deductible')||t.includes('copay')) {
+    setTimeout(showInsuranceFlow, 200); return null;
+  }
+  if (t.includes('pay')||t.includes('bill')||t.includes('balance')||t.includes('owe')) {
+    setTimeout(showBillFlow, 200); return null;
+  }
+  if (t.includes('consent')||t.includes('sign')||t.includes('hipaa')||t.includes('form')) {
+    setTimeout(openConsent, 300);
+    return `<div class="bubble">Opening your consent forms now${name}. You'll need to sign 3 short forms — takes about 2 minutes. 📝</div>`;
+  }
+  if (t.includes('upload')||t.includes('ocr')||t.includes('id card')||t.includes('insurance card')) {
+    setTimeout(showOCRUpload, 200); return null;
+  }
+  if (t.includes('pre-visit')||t.includes('health form')||t.includes('fill out')) {
+    setTimeout(()=>{ showPreVisitForm(); scrollMsgs(); }, 200); return null;
+  }
+  if (t.includes('remind')||t.includes('notification')) {
+    return `<div class="bubble">Great news${name} — once your appointment is confirmed, you'll automatically receive:<br><br>📧 Confirmation email right away<br>📧 48-hour reminder by email<br>📱 24-hour reminder by SMS (via Twilio)<br><br>You can also reach us any time at <strong>${PRACTICE.phone}</strong>.</div>`;
+  }
+  if (t.includes('cancel')||t.includes('reschedule')) {
+    return `<div class="bubble">No problem${name}! I can help you reschedule. Please note that cancellations within 24 hours may incur a $25 no-show fee per the financial agreement (waived once per year).<br><br>Would you like to see new availability, or would you prefer to speak with our team directly?${contactInfo()}</div>`;
+  }
+  if (t.includes('handoff')||t.includes('human')||t.includes('staff')||t.includes('speak to')||t.includes('call')||t.includes('person')) {
+    setTimeout(()=>doHandoff('NORMAL'), 200);
+    return `<div class="bubble">Absolutely${name}! Connecting you to a staff member now…</div>`;
+  }
+  if (t.includes('telehealth')||t.includes('video')) {
+    return `<div class="bubble">We offer telehealth video visits on Wednesdays and Thursday afternoons${name}. A secure HIPAA-compliant video link is sent 30 minutes before your appointment by both email and SMS. 💻<br><br>Would you like to schedule one?</div>`;
+  }
+  if (t.includes('pa')||t.includes('prior auth')) {
+    return `<div class="bubble">Your most recent prior authorization:<br><br><strong>PA-2026-047821</strong> — Status: <span style="color:var(--green);font-weight:700">✓ Approved</span><br>Auth# UHC20260310 · Valid Mar 15–Jun 15, 2026<br>Service: MRI Lumbar Spine<br><br>Have questions about this? ${contactInfo()}</div>`;
+  }
+  if (t.includes('address')||t.includes('where')||t.includes('location')||t.includes('directions')) {
+    return `<div class="bubble">We're located at <strong>${PRACTICE.address}</strong>. 🗺️<br><br>Office hours are Mon–Fri, 8am–6pm. Parking is available in the building lot.<br><br>Any other questions? Happy to help!</div>`;
+  }
+  if (t.includes('hour')||t.includes('open')||t.includes('close')||t.includes('available')) {
+    return `<div class="bubble">Our office is open <strong>Monday through Friday, 8am–6pm</strong>. For urgent matters outside office hours, call our 24/7 line at <strong>${PRACTICE.phone}</strong>. 🕐</div>`;
+  }
+  if (t.includes('thank')||t.includes('thanks')||t.includes('great')||t.includes('perfect')||t.includes('awesome')) {
+    return `<div class="bubble">You're very welcome${name}! 😊 Is there anything else I can help you with today?</div>`;
+  }
+  if (t.includes('bye')||t.includes('goodbye')||t.includes('done')||t.includes('that\'s all')||t.includes("that's all")) {
+    return `<div class="bubble">Take care${name}! 👋 We look forward to seeing you at Sunrise Family Medical. Don't hesitate to reach out if you need anything.<br><br>${contactInfo()}</div>`;
+  }
+  // Default: warm, helpful fallback
+  return `<div class="bubble">I'm here to help, ${SESSION.patientName||'there'}! I can assist with:<br><br>📅 Scheduling an appointment<br>🔍 Checking your insurance &amp; costs<br>🧾 Paying an outstanding bill<br>✍️ Signing consent forms<br>📋 Pre-visit health form<br>👤 Connecting you with our team<br><br>What would you like to do?${contactInfo()}</div>`;
+}
+const PAYER_MOCK = {
+  UHC:      { name:'UnitedHealthcare',     plan:'Choice Plus PPO',      payerId:'UHC-87726',    memberId:'UHC···8847', coverageStatus:'ACTIVE', deductibleIndividual:1500, deductibleMet:true,  deductibleRemaining:0,    outOfPocketRemaining:2140, copaySpecialist:40, coinsurance:0.20, requiresPCPReferral:false, priorAuthRequired:'Specialist procedures',   upfrontEstimate:{copay:40, estimatedTotal:40, note:'Deductible fully met — only co-pay applies'} },
+  Aetna:    { name:'Aetna',               plan:'Choice POS II',         payerId:'AETNA-44821',  memberId:'AETNA···3312', coverageStatus:'ACTIVE', deductibleIndividual:2000, deductibleMet:false, deductibleRemaining:1200, outOfPocketRemaining:4100, copaySpecialist:50, coinsurance:0.20, requiresPCPReferral:false, priorAuthRequired:'Specialist & imaging',    upfrontEstimate:{copay:50, estimatedTotal:50, note:'Deductible not met — co-pay applies'} },
+  BCBS:     { name:'Blue Cross Blue Shield',plan:'PPO Network',          payerId:'BCBS-99201',   memberId:'BCBS···7734', coverageStatus:'ACTIVE', deductibleIndividual:1000, deductibleMet:true,  deductibleRemaining:0,    outOfPocketRemaining:3800, copaySpecialist:35, coinsurance:0.15, requiresPCPReferral:true,  priorAuthRequired:'Specialist visits',       upfrontEstimate:{copay:35, estimatedTotal:35, note:'Deductible met — PCP referral required'} },
+  Cigna:    { name:'Cigna',               plan:'Open Access Plus',       payerId:'CIGNA-18844',  memberId:'CIGNA···9901', coverageStatus:'ACTIVE', deductibleIndividual:1500, deductibleMet:false, deductibleRemaining:800,  outOfPocketRemaining:5200, copaySpecialist:45, coinsurance:0.20, requiresPCPReferral:false, priorAuthRequired:'High-cost imaging',       upfrontEstimate:{copay:45, estimatedTotal:45, note:'Deductible not fully met — co-pay applies'} },
+  Medicare: { name:'Medicare',            plan:'Part B / Advantage HMO', payerId:'MCARE-CMS',    memberId:'1EG4-TE5-MK72', coverageStatus:'ACTIVE', deductibleIndividual:240,  deductibleMet:true,  deductibleRemaining:0,    outOfPocketRemaining:1200, copaySpecialist:0,  coinsurance:0.20, requiresPCPReferral:true,  priorAuthRequired:'Specialist & imaging',    upfrontEstimate:{copay:0,  estimatedTotal:0,  note:'Medicare Advantage — $0 co-pay for covered primary care visits'} },
+  Medicaid: { name:'Medicaid',            plan:'State Managed Care',     payerId:'MCAID-STATE',  memberId:'MCD···0081',  coverageStatus:'ACTIVE', deductibleIndividual:0,    deductibleMet:true,  deductibleRemaining:0,    outOfPocketRemaining:0,    copaySpecialist:3,  coinsurance:0,    requiresPCPReferral:true,  priorAuthRequired:'Most specialty services', upfrontEstimate:{copay:3,  estimatedTotal:3,  note:'Medicaid — very low or $0 cost for covered services'} }
+};
+
+function selectPayer(el, payer) {
+  document.querySelectorAll('#payerGrid .slot').forEach(s => s.classList.remove('sel'));
+  el.classList.add('sel');
+  const res = $('eligResult');
+  if (!res) return;
+  res.innerHTML = `<div style="text-align:center;padding:12px;color:var(--txm);font-size:12px">⏳ Verifying ${payer} eligibility…</div>`;
+  setTimeout(() => {
+    const d = PAYER_MOCK[payer] || PAYER_MOCK.UHC;
+    renderEligibility(res, d, payer);
+  }, 900);
+}
+
+function renderEligibility(container, d, payer) {
+  const est = d.upfrontEstimate || {};
+  container.innerHTML =
+    `<div class="ins-vis" style="margin-top:7px"><div class="ins-logo">${d.name || payer} <span class="ins-act">● ${d.coverageStatus}</span></div>` +
+    `<div style="font-size:10px;opacity:.6;text-transform:uppercase;letter-spacing:.5px">${d.plan || ''}</div>` +
+    `<div class="ins-num">${d.memberId || SESSION.patientId}</div>` +
+    `<div class="ins-row"><span>Payer ID</span><span>${d.payerId || payer}</span></div>` +
+    `<div class="ins-row"><span>Verified</span><span>${now()} · Real-Time API</span></div></div>` +
+    `<div class="card" style="margin-top:7px"><div class="card-hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>2026 Benefits</div><div class="card-bd">` +
+    `<div class="row"><span class="rl">Deductible</span><span class="rv">$${d.deductibleIndividual || 0} / yr</span></div>` +
+    `<div class="row"><span class="rl">Deductible Met</span><span class="rv ${d.deductibleMet ? 'g' : 'r'}">${d.deductibleMet ? '✓ Fully Met' : '✗ Not Met'}</span></div>` +
+    `<div class="row"><span class="rl">OOP Remaining</span><span class="rv a">$${d.outOfPocketRemaining || 0}</span></div>` +
+    `<div class="row"><span class="rl">Specialist Co-pay</span><span class="rv">$${d.copaySpecialist || 0}</span></div>` +
+    `<div class="row"><span class="rl">Coinsurance</span><span class="rv">${Math.round((d.coinsurance || 0) * 100)}%</span></div>` +
+    `<div class="row"><span class="rl">PCP Referral</span><span class="rv ${d.requiresPCPReferral ? 'a' : 'g'}">${d.requiresPCPReferral ? 'Required' : 'Not required'}</span></div>` +
+    `<div class="row"><span class="rl">PA Required</span><span class="rv a">${d.priorAuthRequired || 'N/A'}</span></div></div></div>` +
+    `<div class="card" style="margin-top:6px"><div class="card-hd warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Upfront Cost Estimate · Next Visit</div><div class="card-bd">` +
+    `<div class="row"><span class="rl">Visit type</span><span class="rv">Follow-up · 30 min</span></div>` +
+    `<div class="row"><span class="rl">Deductible portion</span><span class="rv ${d.deductibleMet ? 'g' : 'a'}">${d.deductibleMet ? '$0 (met)' : 'Applies'}</span></div>` +
+    `<div class="row"><span class="rl">Co-pay</span><span class="rv">$${est.copay || d.copaySpecialist || 0}</span></div>` +
+    `<div class="row" style="background:#f0fdf4;margin:4px -2px -2px;padding:7px 2px;border-radius:0 0 8px 8px"><span class="rl" style="font-weight:600;color:var(--tx)">Your estimated total</span><span class="rv g" style="font-size:14px">$${est.estimatedTotal || d.copaySpecialist || 0}</span></div></div>` +
+    `<div style="padding:0 13px 10px;font-size:11.5px;color:var(--txm)">${est.note || ''}</div></div>`;
+}
+
+// ── PAYMENT — pure mock, PCI-DSS compliant simulation ──
+function fmtCard(inp) { const v = inp.value.replace(/\D/g,'').substring(0,16); inp.value = v.replace(/(.{4})/g,'$1 ').trim(); }
+
+function processPayment(btn) {
+  const num = $('cardNum'), exp = $('expiry'), cvv = $('cvv');
+  [num, exp, cvv].forEach(el => el.classList.remove('err'));
+  if (!num.value || num.value.replace(/\s/g,'').length < 16) { num.classList.add('err'); num.focus(); return; }
+  if (!exp.value || exp.value.length < 4) { exp.classList.add('err'); exp.focus(); return; }
+  if (!cvv.value || cvv.value.length < 3) { cvv.classList.add('err'); cvv.focus(); return; }
+  btn.innerHTML = '⏳ Processing…'; btn.disabled = true; btn.style.background = '#6b7280';
+  const last4 = num.value.replace(/\s/g,'').slice(-4);
+  setTimeout(() => {
+    // Simulate decline for card ending 0000
+    if (last4 === '0000') {
+      btn.innerHTML = '✗ Card Declined — Try Again'; btn.disabled = false; btn.style.background = 'var(--red)';
+      return;
+    }
+    const confId = `PAY-${new Date().getFullYear()}-${String(Math.floor(Math.random()*99999)).padStart(5,'0')}`;
+    const payEmail = SESSION.patientEmail || 'your email';
+    $('payForm').innerHTML = `<div class="nb ok" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>Payment of $85.00 processed!</strong><br>Confirmation: ${confId}<br>Card: ····-····-····-${last4} · Receipt emailed to ${payEmail}<br><small style="color:var(--txm)">PCI-DSS Level 1 · Card data not stored · TLS 1.3</small></div></div>`;
+    if ($('nb-bill')) $('nb-bill').style.display = 'none';
+    addBotMsg(`<div class="nb ok" style="max-width:380px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>$85.00 paid!</strong> Confirmation: ${confId} · Account balance: $0.00<br>Receipt emailed to ${payEmail} 🎉</div></div>`);
+    scrollMsgs();
+  }, 1400);
+}
+
+// ── OCR — pure mock, simulates AWS Textract ──
+// Zones are injected dynamically into chat — no static HTML needed.
+const ocrDone = {};
+const OCR_MOCK = {
+  id:        { firstName:'Maria', lastName:'Santos', dob:'1988-06-14', gender:'F', idNumber:'CA-DL-B8847221', issueDate:'2022-04-10', expiryDate:'2029-06-14', address:'412 Maple St, San Jose CA 95101', state:'California', confidence:0.98 },
+  insurance: { payerName:'UnitedHealthcare', planName:'Choice Plus PPO', memberId:'UHC-88472291', groupNumber:'GRP-443821', rxBin:'610591', rxPcn:'MEDGR1', copayPrimary:'$25', copaySpecialist:'$40', confidence:0.96 }
+};
+
+// Unique ID so multiple calls don't collide
+let ocrInstanceId = 0;
+
+function showOCRUpload() {
+  const name = SESSION.patientName || 'there';
+  const uid  = ++ocrInstanceId;  // unique per invocation
+
+  // Inject bot message with live upload zones directly into chat
+  addBotMsg(
+    `<div class="bubble">Sure${name === 'there' ? '' : ', ' + name}! Tap each zone below to scan — our OCR extracts all fields automatically. Raw images are <strong>never stored</strong> (HIPAA compliant). 📸</div>` +
+    `<div class="ocr-grid" style="max-width:400px;margin-top:8px">` +
+      `<div class="ocr-zone" id="ocrID-${uid}" onclick="scanDoc('id', this, '${uid}')">` +
+        `<div class="ocr-ic">🪪</div>` +
+        `<div class="ocr-lbl">Government ID</div>` +
+        `<div class="ocr-sub">Driver's License / Passport</div>` +
+      `</div>` +
+      `<div class="ocr-zone" id="ocrIns-${uid}" onclick="scanDoc('insurance', this, '${uid}')">` +
+        `<div class="ocr-ic">🃏</div>` +
+        `<div class="ocr-lbl">Insurance Card</div>` +
+        `<div class="ocr-sub">Front &amp; back</div>` +
+      `</div>` +
+    `</div>` +
+    `<div id="ocrStatus-${uid}" style="margin-top:8px;max-width:400px"></div>`
+  );
+  scrollMsgs();
+}
+
+function scanDoc(type, el, uid) {
+  el.classList.add('scanning');
+  el.onclick = null;
+  el.innerHTML = `<div class="ocr-ic">⏳</div><div class="ocr-lbl" style="color:var(--amber)">Scanning…</div><div class="ocr-sub">Extracting fields</div>`;
+
+  setTimeout(() => {
+    const d = OCR_MOCK[type] || OCR_MOCK.id;
+    // Store under uid-scoped key so multiple sessions don't collide
+    const key = uid + '-' + type;
+    ocrDone[key] = d;
+    el.classList.remove('scanning');
+    el.classList.add('done-ocr');
+    if (type === 'id')
+      el.innerHTML = `<div class="ocr-ic">✅</div><div class="ocr-lbl" style="color:var(--green)">ID Scanned</div><div class="ocr-sub">${d.firstName} ${d.lastName} · DOB ${d.dob}</div>`;
+    else
+      el.innerHTML = `<div class="ocr-ic">✅</div><div class="ocr-lbl" style="color:var(--green)">Card Scanned</div><div class="ocr-sub">${d.payerName} · ${d.memberId}</div>`;
+    renderOCRStatus(uid);
+  }, 1800);
+}
+
+function renderOCRStatus(uid) {
+  const st = $('ocrStatus-' + uid);
+  if (!st) return;
+  const idKey  = uid + '-id';
+  const insKey = uid + '-insurance';
+  const idDone  = !!ocrDone[idKey];
+  const insDone = !!ocrDone[insKey];
+
+  if (idDone && insDone) {
+    const id = ocrDone[idKey], ins = ocrDone[insKey];
+    st.innerHTML =
+      `<div class="nb ok" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>` +
+      `<div><strong>Both documents scanned!</strong> Please verify:<br><br>` +
+      `<strong>ID:</strong> ${id.firstName} ${id.lastName} · DOB: ${id.dob} · Exp: ${id.expiryDate}<br>` +
+      `<strong>Insurance:</strong> ${ins.payerName} · Member: ${ins.memberId} · Group: ${ins.groupNumber} · Rx Bin: ${ins.rxBin}<br><br>` +
+      `<button onclick="confirmOCRSave(this,'${uid}')" style="padding:6px 14px;background:var(--teal);color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:Sora,sans-serif">✓ Confirm &amp; Save to Profile</button>` +
+      `</div></div>`;
+    // Advance step tracker
+    const jd = $('pd-ocr'), jl = $('pl-ocr');
+    if (jd) jd.className = 'pdot dn';
+    if (jl) { jl.className = 'plbl dn'; jl.textContent = 'ID / Card OCR ✓'; }
+  } else {
+    const next = idDone ? 'Now tap the <strong>Insurance Card</strong> zone above to finish.' :
+                 insDone ? 'Now tap the <strong>Government ID</strong> zone above to finish.' : '';
+    if (next) st.innerHTML = `<div class="nb info" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div>${next}</div></div>`;
+  }
+  scrollMsgs();
+}
+
+function confirmOCRSave(btn, uid) {
+  btn.textContent = '✓ Saved!';
+  btn.disabled = true;
+  btn.style.background = 'var(--green)';
+  const name = SESSION.patientName ? `, ${SESSION.patientName}` : '';
+  addBotMsg(
+    `<div class="nb ok" style="max-width:400px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>` +
+    `<div><strong>Profile updated${name}!</strong> Your ID and insurance card have been saved securely. Eligibility verified against your insurance on file. 🎉</div></div>`
+  );
+  scrollMsgs();
+}
+
+// ── PRE-VISIT FORM ──
+function showPreVisitForm() {
+  const name = SESSION.patientName || 'there';
+  const email = SESSION.patientEmail || 'your email address';
+  const apptSlot = SESSION.bookedSlot || 'your appointment';
+  addBotMsg(
+    `<div class="bubble">Your pre-visit health form has been emailed to <strong>${email}</strong> 📋<br><br>It takes about 5 minutes and covers your current symptoms, medications, and medical history. Dr. Patel reviews it before your visit so you get the most out of your time together.</div>` +
+    `<div class="card" style="max-width:380px"><div class="card-hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>Pre-Visit Health Form</div>` +
+    `<div class="card-bd">` +
+    `<div class="row"><span class="rl">Sent to</span><span class="rv g">✓ ${email}</span></div>` +
+    `<div class="row"><span class="rl">48-hr reminder</span><span class="rv">Email (auto-scheduled)</span></div>` +
+    `<div class="row"><span class="rl">24-hr reminder</span><span class="rv">SMS via Twilio (auto-scheduled)</span></div>` +
+    `<div class="row"><span class="rl">Complete by</span><span class="rv a">Before ${apptSlot}</span></div>` +
+    `<button onclick="submitVisitForm(this)" style="width:100%;margin-top:9px;padding:9px;background:var(--amber);color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:Sora,sans-serif">Complete Form Now →</button>` +
+    `</div></div>`
+  );
+  scrollMsgs();
+}
+
+function submitVisitForm(btn) {
+  btn.textContent = '✓ Form Submitted!'; btn.style.background = 'var(--green)'; btn.disabled = true;
+  const name = SESSION.patientName || 'there';
+  addBotMsg(
+    `<div class="nb ok" style="max-width:380px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>` +
+    `<div><strong>Form submitted — thank you, ${name}!</strong> 🎉<br>Dr. Patel's team will review it before your visit. You're all set!<br><br>${contactInfo()}</div></div>`
+  );
+  scrollMsgs();
+}
+
+function renderReminderCard(data) {
+  const items = data || [
+    { type: 'Confirmation email', timing: 'Sent now', status: 'SENT' },
+    { type: 'Pre-visit form email', timing: 'Sent now', status: 'SENT' },
+    { type: '48-hr reminder (email)', timing: 'Wed Mar 19 · 11:30 AM', status: 'QUEUED' },
+    { type: '24-hr reminder (SMS via Twilio)', timing: 'Thu Mar 19 · 11:30 PM', status: 'QUEUED' }
+  ];
+  const rows = items.map(i => `<div class="row"><span class="rl">${i.type}</span><span class="rv ${i.status==='SENT'?'g':'a'}">${i.status==='SENT'?'✓':''} ${i.timing}</span></div>`).join('');
+  addBotMsg(`<div class="bubble">Your reminder schedule:</div><div class="card" style="max-width:380px"><div class="card-hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Automated Reminder Schedule</div><div class="card-bd">${rows}</div></div>`);
+  scrollMsgs();
+}
+
+// ── HUMAN HANDOFF — pure mock, 2-stage connecting → joined ──
+const STAFF_MOCK = [
+  { name:'Jessica M., RN',  role:'Care Coordinator', wait:'~2 minutes' },
+  { name:'David K., MA',    role:'Medical Assistant', wait:'~3 minutes' },
+  { name:'Sandra R., RN',   role:'Triage Nurse',      wait:'~1 minute'  }
+];
+function doHandoff(urgency) {
+  urgency = urgency || 'NORMAL';
+  showTab('chat');
+  const refId = 'HO-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random()*9000+1000));
+  const agent = STAFF_MOCK[Math.floor(Math.random() * STAFF_MOCK.length)];
+  const wait  = urgency === 'EMERGENCY' ? '< 1 minute' : agent.wait;
+  addBotMsg(
+    `<div class="bubble">Connecting you to a live staff member now. Please hold…</div>` +
+    `<div class="card" style="max-width:380px"><div class="card-hd warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Handoff · Connecting</div>` +
+    `<div class="card-bd">` +
+    `<div class="row"><span class="rl">Status</span><span class="rv a" id="hoff-status">⏳ Finding available staff…</span></div>` +
+    `<div class="row"><span class="rl">Urgency</span><span class="rv ${urgency==='EMERGENCY'?'r':'a'}">${urgency}</span></div>` +
+    `<div class="row"><span class="rl">Est. wait</span><span class="rv">${wait}</span></div>` +
+    `<div class="row"><span class="rl">Reference</span><span class="rv">${refId}</span></div>` +
+    `<div class="row"><span class="rl">Conversation</span><span class="rv g">Transferred with full history</span></div>` +
+    `<div class="row"><span class="rl">Encryption</span><span class="rv g">HIPAA-secure throughout</span></div>` +
+    `</div></div>`
+  );
+  scrollMsgs();
+  setTimeout(() => {
+    const hst = $('hoff-status');
+    if (hst) { hst.textContent = '✅ Staff member joined'; hst.className = 'rv g'; }
+    addBotMsg(
+      `<div class="bubble"><strong>${agent.name}</strong> has joined the chat!</div>` +
+      `<div class="hoff-card"><div class="hoff-av">${agent.name[0]}<div class="hoff-dot"></div></div>` +
+      `<div><div class="hoff-name">${agent.name}</div><div class="hoff-role">${agent.role} · Sunrise Family Medical</div></div>` +
+      `<span class="hoff-eta">Joined ✓</span></div>` +
+      `<div class="nb ok" style="max-width:380px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div>${agent.name} has your full conversation history. Ref: ${refId}. This chat remains HIPAA-encrypted.</div></div>`
+    );
+    scrollMsgs();
+  }, 3000);
+}
+
+// ── PROVIDER RULES ──
+const PROV_DATA = {
+  patel:  { name:'Dr. Anita Patel, MD',    n:60, f:30, t:30, bt:15, bp:5, bpr:30, r1:48, r2:24 },
+  rivera: { name:'Dr. James Rivera, DO',   n:45, f:20, t:30, bt:10, bp:5, bpr:20, r1:48, r2:24 },
+  kim:    { name:'Dr. Sara Kim, MD',       n:60, f:30, t:30, bt:20, bp:5, bpr:30, r1:48, r2:24 }
+};
+function loadProv(id) {
+  // Make sure Provider Rules panel is active
+  showAdminTab('prov', null);
+  const d = PROV_DATA[id];
+  $('provEditTitle').textContent = d.name + ' — Scheduling Rules';
+  ['n','f','t','bt','bp','bpr','r1','r2'].forEach(k => { const el = $('f' + k); if (el) el.value = d[k]; });
+  $('provEdit').style.display = 'block';
+  setTimeout(() => $('provEdit').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+function addBlkRow() {
+  const row = document.createElement('div'); row.className = 'blkrow';
+  row.innerHTML = `<span class="blkday"><input type="text" placeholder="Day" style="width:62px;border:1px solid var(--border);border-radius:6px;padding:3px 7px;font-size:11.5px;font-family:Sora,sans-serif;outline:none"></span><span class="blktime"><input type="text" placeholder="Time range" style="width:126px;border:1px solid var(--border);border-radius:6px;padding:3px 7px;font-size:11.5px;font-family:Sora,sans-serif;outline:none;margin:0 7px"></span><input type="text" placeholder="Reason" style="width:88px;border:1px solid var(--border);border-radius:6px;padding:3px 7px;font-size:11.5px;font-family:Sora,sans-serif;outline:none">`;
+  $('blkList').appendChild(row);
+}
+function saveProvRules(btn) {
+  btn.textContent = '✓ Saved!'; btn.style.background = 'var(--green)';
+  setTimeout(() => { btn.textContent = 'Save All Changes'; btn.style.background = ''; }, 2500);
+}
+
+// ── CONSENT MODAL ──
+const sigDone = [false, false, false];
+let canvases = {};
+
+function openConsent() {
+  showTab('chat');
+  $('ts1').textContent = now();
+  [1,2,3].forEach(n => {
+    $('mstep'+n).style.display = n === 1 ? 'block' : 'none';
+    $('mtab'+n).className = 'mstab' + (n === 1 ? ' active' : '');
+  });
+  [1,2,3].forEach(n => { if (!sigDone[n-1]) resetCanvas(n); });
+  $('modalBg').classList.add('open');
+  $('modalBox').scrollTop = 0;
+  setTimeout(() => { [1,2,3].forEach(setupCanvas); }, 120);
+}
+function closeConsent() { $('modalBg').classList.remove('open'); }
+function bgClick(e) { if (e.target.id === 'modalBg') closeConsent(); }
+
+function setupCanvas(n) {
+  const wrap = $('sw'+n);
+  if (!wrap) return;
+  const old = $('sc'+n);
+  if (!old) return;
+  const W = Math.floor(wrap.getBoundingClientRect().width) || 512;
+  const H = 85;
+  // Replace canvas to remove all old listeners
+  const cv = document.createElement('canvas');
+  cv.id = 'sc' + n; cv.className = 'sigcv'; cv.width = W; cv.height = H;
+  old.parentNode.replaceChild(cv, old);
+  const ctx = cv.getContext('2d');
+  ctx.strokeStyle = '#0f1f2e'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  canvases[n] = { cv, ctx, drawing: false };
+
+  function getXY(e) {
+    const rect = cv.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+  }
+  function start(e) {
+    e.preventDefault();
+    canvases[n].drawing = true;
+    const {x,y} = getXY(e);
+    ctx.beginPath(); ctx.moveTo(x, y);
+    wrap.classList.add('drawing');
+    $('sph'+n).style.opacity = '0';
+  }
+  function move(e) {
+    e.preventDefault();
+    if (!canvases[n].drawing) return;
+    const {x,y} = getXY(e);
+    ctx.lineTo(x, y); ctx.stroke();
+    wrap.classList.add('signed');
+    chkChange(n);
+  }
+  function end(e) { e.preventDefault(); canvases[n].drawing = false; }
+  cv.addEventListener('mousedown', start);
+  cv.addEventListener('mousemove', move);
+  cv.addEventListener('mouseup', end);
+  cv.addEventListener('mouseleave', end);
+  cv.addEventListener('touchstart', start, {passive:false});
+  cv.addEventListener('touchmove', move, {passive:false});
+  cv.addEventListener('touchend', end);
+}
+
+function hasSig(n) {
+  const c = canvases[n];
+  if (!c) return false;
+  try {
+    const d = c.ctx.getImageData(0, 0, c.cv.width, c.cv.height).data;
+    for (let i = 3; i < d.length; i += 4) { if (d[i] > 12) return true; }
+  } catch {}
+  return false;
+}
+
+function resetCanvas(n) {
+  const c = canvases[n];
+  if (c) { c.ctx.clearRect(0, 0, c.cv.width, c.cv.height); }
+  const wrap = $('sw'+n);
+  if (wrap) wrap.classList.remove('signed','drawing');
+  const ph = $('sph'+n);
+  if (ph) ph.style.opacity = '1';
+  const ck = $('ck'+n);
+  if (ck) ck.checked = false;
+  const ck3a = $('ck3a'), ck3b = $('ck3b');
+  if (n === 3 && ck3a) { ck3a.checked = false; ck3b.checked = false; }
+}
+
+function clrSig(e, n) {
+  e.stopPropagation();
+  resetCanvas(n);
+  chkChange(n);
+}
+
+function chkChange(n) {
+  const ck1ok = n === 1 && $('ck1') && $('ck1').checked && hasSig(1);
+  const ck2ok = n === 2 && $('ck2') && $('ck2').checked && hasSig(2);
+  const ck3ok = n === 3 && $('ck3a') && $('ck3a').checked && $('ck3b') && $('ck3b').checked && hasSig(3);
+  if (n === 1) $('cta1').disabled = !ck1ok;
+  if (n === 2) $('cta2').disabled = !ck2ok;
+  if (n === 3) $('cta3').disabled = !ck3ok;
+}
+
+function nextStep(n) {
+  sigDone[n-2] = true;
+  $('mstep'+(n-1)).style.display = 'none';
+  $('mstep'+n).style.display = 'block';
+  $('mtab'+(n-1)).className = 'mstab done';
+  $('mtab'+n).className = 'mstab active';
+  $('modalBox').scrollTop = 0;
+  setTimeout(() => setupCanvas(n), 100);
+}
+
+function submitConsent() {
+  closeConsent();
+  // Generate mock record IDs (no API call)
+  const recId = 'CONSENT-' + Date.now() + '-ALL';
+  // Update intake checklist rows
+  ['hipaa','fin','tele'].forEach((key, i) => {
+    const labels = ['HIPAA Privacy Notice — Signed ✓', 'Financial Responsibility — Signed ✓', 'Telehealth Consent — Signed ✓'];
+    const cic = $('cic-'+key), cil = $('cil-'+key), cib = $('cib-'+key);
+    if (cic) { cic.className = 'cic done'; cic.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`; }
+    if (cil) { cil.style.color = 'var(--green)'; cil.textContent = labels[i]; }
+    if (cib) { cib.textContent = 'Done'; cib.className = 'sign-btn done-btn'; cib.onclick = null; }
+  });
+  // Update badges + sidebar
+  const nb = $('nb-consent'); if (nb) nb.style.display = 'none';
+  const cb = $('consentBadge'); if (cb) { cb.className = 'cbadge ok'; cb.textContent = 'All Signed ✓'; }
+  const pd = $('pd-consent'), pl = $('pl-consent');
+  if (pd) pd.className = 'pdot dn';
+  if (pl) { pl.className = 'plbl dn'; pl.textContent = 'Consent Forms — All Signed ✓'; }
+  const atag = document.querySelector('.atag.warn');
+  if (atag) { atag.textContent = '✅ Consent signed'; atag.className = 'atag'; atag.onclick = null; }
+  // Confirmation message
+  const name = SESSION.patientName ? `, ${SESSION.patientName}` : '';
+  addBotMsg(
+    `<div class="bubble">You're all done with the forms${name}! ✅<br><br>Thank you for completing those — it helps us provide you with the best possible care. We look forward to seeing you at your appointment.</div>` +
+    `<div class="nb ok" style="max-width:415px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>` +
+    `<div><strong>✓ HIPAA Notice &nbsp;·&nbsp; ✓ Financial Responsibility &nbsp;·&nbsp; ✓ Telehealth Consent</strong><br>` +
+    `All 3 forms signed and securely stored. Ref: ${recId}</div></div>` +
+    contactInfo()
+  );
+  scrollMsgs();
+}
+
+// ── TOTP TICKER ──
+let totpT = 28;
+const CODES = ['482 916','391 274','857 043','624 185','739 502'];
+let codeIdx = 0;
+setInterval(() => {
+  totpT--;
+  if (totpT < 0) { totpT = 29; codeIdx = (codeIdx + 1) % CODES.length; const el = $('totpCode'); if (el) el.textContent = CODES[codeIdx]; }
+  const el = $('totpTimer'); if (el) el.textContent = totpT;
+}, 1000);
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded', () => {
+  // Set day separator with today's date
+  const sep = $('daySep');
+  if (sep) {
+    const d = new Date();
+    sep.textContent = d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'});
+  }
+  // Set welcome message timestamp
+  const wt = $('welcomeTime');
+  if (wt) wt.textContent = now();
+  scrollMsgs();
+});
+</script>
+</body>
+</html>
